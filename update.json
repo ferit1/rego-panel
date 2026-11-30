@@ -1,6 +1,6 @@
 {
-  "version": "1.9.1",
-  "package": "https://github.com/ferit1/rego-panel/archive/2402c9b8d8330acb3c2d71611ac0cb81f41ecdff.zip",
-  "date": "2026-11-16",
-  "notes": "Proforma faturanın üst kısmına alıcı ve düzenleyen e-posta/telefonu ile Termin Süresi eklendi. PDF açılırken kaydedilmemiş değişiklikler önce kaydedilir ve her seferinde güncel PDF açılır."
+  "version": "1.9.2",
+  "package": "https://github.com/ferit1/rego-panel/archive/01272888e2413c36f3827c1030f4e1b4a34c9529.zip",
+  "date": "2026-12-01",
+  "notes": "Siteden gelen form mesajlarında ve bildirim e-postalarında sadece kişinin bilgileri kalır; reCAPTCHA kodu ve diğer teknik alanlar kaydedilmez. Daha önce gelmiş mesajlar da güncellemeyle temizlenir."
 }
