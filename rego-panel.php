@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rego Panel
  * Description: Rego Technology için müşteri, proje, fiyat teklifi (PDF), tahsilat ve saha randevusu yönetim paneli.
- * Version: 1.9.2
+ * Version: 1.9.3
  * Update URI: https://github.com/ferit1/rego-panel
  * Author: Rego Technology
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'REGO_PANEL_VERSION', '1.9.2' );
+define( 'REGO_PANEL_VERSION', '1.9.3' );
 define( 'REGO_PANEL_DB_VERSION', '17' );
 define( 'REGO_PANEL_FILE', __FILE__ );
 define( 'REGO_PANEL_DIR', plugin_dir_path( __FILE__ ) );
@@ -30,6 +30,7 @@ require_once REGO_PANEL_DIR . 'includes/sunum-koruma.php';
 require_once REGO_PANEL_DIR . 'includes/hatirlatma.php';
 require_once REGO_PANEL_DIR . 'includes/blog-import.php';
 require_once REGO_PANEL_DIR . 'includes/form-temizle.php';
+require_once REGO_PANEL_DIR . 'includes/cihaz-video.php';
 
 register_activation_hook( __FILE__, 'rego_panel_activate' );
 register_deactivation_hook( __FILE__, 'rego_panel_deactivate' );
