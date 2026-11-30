@@ -16,6 +16,7 @@ function rego_cihaz_videolari() {
 		'vtrack'     => array( 'ad' => 'V-Track', 'video' => $u . '/wp-content/uploads/insv/v-track/036d4814263634d2-v-track-en-20261028.mp4', 'kapak' => $u . '/wp-content/themes/teke/picture/v-track-video-cover.jpg' ),
 		'betascan'   => array( 'ad' => 'BetaScan Elite S1', 'video' => $u . '/wp-content/uploads/insv/auto-media/videos/8b87f6cde1f7aeb3-betascan-en.mp4', 'kapak' => '' ),
 		'autoscan'   => array( 'ad' => 'AlphaAutoScan-400', 'video' => $u . '/wp-content/uploads/legacy-media/legacy-09765207db9e9dd3c7b5b7aa6d4508cd.mp4', 'kapak' => $u . '/wp-content/themes/teke/assets/media/images/d576d2f3-b7cd-44ac-a795-dbd39cce289c.png' ),
+		'apex'       => array( 'ad' => 'Apex 3D', 'video' => $u . '/wp-content/uploads/insv/apex3d/c85a55fd04c2edfd-apex-3d-overseas.mp4', 'kapak' => '' ),
 		'vprobe'     => array( 'ad' => 'V-Probe', 'video' => $u . '/wp-content/uploads/insv/v-probe/20261120-original/v-probe-demo-en.mp4', 'kapak' => $u . '/wp-content/uploads/insv/v-probe/20261120/v-probe-contact-probing.webp' ),
 	);
 }
