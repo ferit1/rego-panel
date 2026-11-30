@@ -61,10 +61,16 @@ Bu dosya, Rego Panel üzerinde başka bir Claude hesabında ya da yeni bir sohbe
 
 Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag yerine commit SHA arşivi.
 
+## Rego Site (web sitesi eklentisi)
+
+- Kaynağı bu depoda: `site-plugin/rego-site/`. Rego Panel güncellenince, paketteki Rego Site sürümü kuruluysa daha yeniyse sitedeki `wp-content/plugins/rego-site` klasörünün yerine kopyalanır (`includes/site-sync.php`).
+- Sitede değişiklik yapmak için: `site-plugin/rego-site` içinde düzenleyin, `rego-site.php` içindeki `Version` ve `REGO_SITE_VER` değerini artırın, ardından Rego Panel'i her zamanki gibi yeni sürüm olarak yayınlayın.
+- Sayfalar Elementor verisi olarak `data/pages.json` içinde; mevcut sitedeki sayfalar `rego_apply_patches()` (inc/advisor.php) ve `rego-site.php` içindeki sürüm geçişleriyle güncellenir.
+
 ## Yarım kalan ya da sonraya bırakılan işler
 
 - Ana sayfada ve /cihazlar sayfasında görünen “Cihaz Satışı · Demo · Eğitim” yazısı kaldırılacak. Bu yazı ayrı “Rego Site” eklentisinde ve Elementor içinde (widget id'leri c3d7650 ve 21a0d02). Henüz yapılmadı.
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum sayfası için otomatik güncelleme şimdilik yok; kullanıcı “indir yükle yaparım” dedi.
 
-Son yayınlanan sürüm: **1.8.3** (2026-11-04)
+Son yayınlanan sürüm: **1.9.5** (2026-12-01), Rego Site **1.9.0**

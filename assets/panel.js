@@ -1120,7 +1120,7 @@
     var S = st.forms.S;
     return '<div class="head"><div><h1>Ayarlar</h1><p class="sub">Teklif formunda görünen firma bilgileri, metinler ve koşul şablonları</p></div><button class="btn primary" type="button" data-act="ayar-save">Ayarları kaydet</button></div>' +
       '<div class="stack" style="gap:16px" data-root="S">' +
-      '<section class="panel"><div class="panel-h"><div><h2>Panel sürümü</h2><p id="upd-msg">Yüklü sürüm ' + esc(B.version) + '. Yeni sürümler kendiliğinden kurulur; hemen denetlemek için düğmeyi kullanın.</p></div><div class="row"><button class="btn sm" type="button" data-act="upd-check">Güncellemeleri denetle</button><button class="btn sm primary" type="button" data-act="upd-install" hidden id="upd-btn">Şimdi güncelle</button></div></div></section>' +
+      '<section class="panel"><div class="panel-h"><div><h2>Panel sürümü</h2><p id="upd-msg">Yüklü sürüm ' + esc(B.version) + '. Yeni sürümler kendiliğinden kurulur; Rego Site (web sitesi) eklentisi de panelle birlikte güncellenir. Hemen denetlemek için düğmeyi kullanın.</p></div><div class="row"><button class="btn sm" type="button" data-act="upd-check">Güncellemeleri denetle</button><button class="btn sm primary" type="button" data-act="upd-install" hidden id="upd-btn">Şimdi güncelle</button></div></div></section>' +
       '<section class="panel"><div class="panel-h"><div><h2>WhatsApp bildirimleri (resmi, 0850)</h2><p>Meta WhatsApp Business Platform kurulumu bitince doldurun. O zamana kadar hatırlatmalar yalnızca panelde gelir.</p></div>' + (S.wa_aktif && S.wa_token_var ? '<span class="chip c-ok">Açık</span>' : '<span class="chip c-mute">Kapalı</span>') + '</div><div class="form c3">' +
       fld('Telefon numarası kimliği (Phone number ID)', '<input id="s-waid" data-bind="wa_phone_id" value="' + esc(S.wa_phone_id || '') + '" inputmode="numeric" autocomplete="off" name="rego-wa-numara-kimligi" data-1p-ignore data-lpignore="true">') +
       fld('Kalıcı erişim anahtarı', '<input id="s-watok" data-bind="wa_token" type="text" class="gizli" autocomplete="off" name="rego-wa-anahtar" spellcheck="false" data-1p-ignore data-lpignore="true" value="" placeholder="' + (S.wa_token_var ? 'Kayıtlı – değiştirmek için yeni anahtarı yapıştırın' : 'EAAG… ile başlar') + '">') +
@@ -1882,7 +1882,7 @@
         api('guncelleme').then(function (r) {
           a.disabled = false;
           if (r.error) { $('#upd-msg').textContent = 'Güncelleme sunucusuna ulaşılamadı: ' + r.error; return; }
-          $('#upd-msg').textContent = r.new ? 'Yeni sürüm var: ' + r.latest + ' (yüklü: ' + r.current + ').' + (r.notes ? ' ' + r.notes : '') : 'Panel güncel (' + r.current + ').';
+          $('#upd-msg').textContent = r.new ? 'Yeni sürüm var: ' + r.latest + ' (yüklü: ' + r.current + ').' + (r.notes ? ' ' + r.notes : '') : 'Panel güncel (' + r.current + ').' + (r.site && r.site.kurulu ? ' Site eklentisi: ' + r.site.kurulu + (r.site.paket && r.site.paket !== r.site.kurulu ? ' → ' + r.site.paket + ' (sayfa yenilenince güncellenir)' : '') + '.' : '');
           $('#upd-btn').hidden = !r.new;
         }).catch(function (er) { a.disabled = false; fail(er); });
         break;

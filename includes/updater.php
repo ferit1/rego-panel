@@ -132,6 +132,7 @@ add_action( 'rest_api_init', function () {
 					'notes'   => $info['notes'] ?? '',
 					'new'     => rego_upd_has_new( $info ),
 					'error'   => $info['error'] ?? null,
+					'site'    => function_exists( 'rego_site_durum' ) ? rego_site_durum() : null,
 				);
 			},
 			'permission_callback' => function () { return current_user_can( 'rego_ayarlar' ); },
