@@ -1,6 +1,6 @@
 {
-  "version": "1.9.5",
-  "package": "https://github.com/ferit1/rego-panel/archive/c91362f95b212d129d40b944a703ab66bf1eaa70.zip",
+  "version": "1.9.6",
+  "package": "https://github.com/ferit1/rego-panel/archive/c59054150c1cfac47782ac258812d32f622aa1be.zip",
   "date": "2026-12-01",
-  "notes": "Rego Site (web sitesi) eklentisi artık panelle birlikte tek tıkla güncellenir. Bu güncelleme Rego Site 1.9.0'ı da getirir: V-Probe sayfası, cihaz kartları, menü, alt bilgi, seçim asistanı ve karşılaştırma tablosu."
+  "notes": "Rego Site 1.9.1: üst menüdeki cihaz kartlarında tüm görseller aynı boyutta beyaz kare içinde gösterilir (V-Probe kartı artık diğerleriyle orantılı)."
 }
