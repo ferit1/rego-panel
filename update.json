@@ -1,6 +1,6 @@
 {
-  "version": "1.9.3",
-  "package": "https://github.com/ferit1/rego-panel/archive/b6aef78a48ce6d23b9cd3659dc3966b3e5d66188.zip",
+  "version": "1.9.4",
+  "package": "https://github.com/ferit1/rego-panel/archive/77d8fc4034b7a2f1f2f313bfd18df8db1174b480.zip",
   "date": "2026-12-01",
-  "notes": "Cihaz sayfalarına (AlphaScan, AlphaVista, V-Track, BetaScan Elite S1, AlphaAutoScan-400) üreticinin resmi videosu eklendi; \"Teknik özellikler\" bölümünün hemen üstünde, telefonda da uyumlu."
+  "notes": "Apex 3D sayfasına da üreticinin resmi videosu eklendi."
 }
