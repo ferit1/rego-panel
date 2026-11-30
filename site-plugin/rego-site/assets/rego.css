@@ -3,3 +3,7 @@
 
 /* 7 devices (V-Probe added, 1.9.0) */
 @media (min-width:1201px){:root body .cards:has(>:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}:root body .nv-dg:has(>:nth-child(7):last-child){grid-template-columns:repeat(7,minmax(0,1fr))}}
+/* mega menu device tiles: every picture in the same white square, whatever the image ratio or transparency (1.9.1) */
+:root body .nv-dg .im{aspect-ratio:auto}
+:root body .nv-dg .im .elementor-widget-image,:root body .nv-dg .im .elementor-widget-container{width:100%}
+:root body .nv-dg .im img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:4px}
