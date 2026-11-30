@@ -1,6 +1,6 @@
 {
-  "version": "1.9.4",
-  "package": "https://github.com/ferit1/rego-panel/archive/77d8fc4034b7a2f1f2f313bfd18df8db1174b480.zip",
+  "version": "1.9.5",
+  "package": "https://github.com/ferit1/rego-panel/archive/c91362f95b212d129d40b944a703ab66bf1eaa70.zip",
   "date": "2026-12-01",
-  "notes": "Apex 3D sayfasına da üreticinin resmi videosu eklendi."
+  "notes": "Rego Site (web sitesi) eklentisi artık panelle birlikte tek tıkla güncellenir. Bu güncelleme Rego Site 1.9.0'ı da getirir: V-Probe sayfası, cihaz kartları, menü, alt bilgi, seçim asistanı ve karşılaştırma tablosu."
 }
