@@ -1,6 +1,6 @@
 {
-  "version": "1.9.2",
-  "package": "https://github.com/ferit1/rego-panel/archive/01272888e2413c36f3827c1030f4e1b4a34c9529.zip",
+  "version": "1.9.3",
+  "package": "https://github.com/ferit1/rego-panel/archive/b6aef78a48ce6d23b9cd3659dc3966b3e5d66188.zip",
   "date": "2026-12-01",
-  "notes": "Siteden gelen form mesajlarında ve bildirim e-postalarında sadece kişinin bilgileri kalır; reCAPTCHA kodu ve diğer teknik alanlar kaydedilmez. Daha önce gelmiş mesajlar da güncellemeyle temizlenir."
+  "notes": "Cihaz sayfalarına (AlphaScan, AlphaVista, V-Track, BetaScan Elite S1, AlphaAutoScan-400) üreticinin resmi videosu eklendi; \"Teknik özellikler\" bölümünün hemen üstünde, telefonda da uyumlu."
 }
