@@ -1,6 +1,6 @@
 {
-  "version": "1.10.0",
-  "package": "https://github.com/ferit1/rego-panel/archive/dba9ddc083d24db5a13cb3c01bf6fa2e8d8ff804.zip",
+  "version": "1.10.1",
+  "package": "https://github.com/ferit1/rego-panel/archive/e0aec6517077af2ae2955c589d8468f08a35002a.zip",
   "date": "2026-12-02",
-  "notes": "AlphaScan sayfasındaki video artık sitenin kendi sunucusundan oynatılır (güncellemeden sonra panel açıkken bir kez indirilir). Müşteriler listesine \"Eklenme\" tarihi sütunu eklendi; tarihe göre sıralanabilir."
+  "notes": "Rego Site 1.9.2: üst menüde \"Cihazlar\"ın üzerine gelince açılır menü doğrudan Tarama cihazları sekmesinde açılır; tıklayınca yine Cihazlar sayfasına gider."
 }
