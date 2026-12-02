@@ -187,6 +187,12 @@
           (x.id ? '<span class="row" style="gap:10px"><span class="chip ' + (x.durum === 'publish' ? 'ok' : 'mute') + '">' + (dur[x.durum] || x.durum) + '</span><a href="' + esc(x.duzen) + '" target="_blank" rel="noopener">Düzenle</a></span>' : chip('mute', 'Eklenmedi')) + '</div>';
       }).join('') + '</div></section>';
   }
+  /* Opens a notification's target: a panel page, or a web-form message in WordPress. */
+  function bilGit(lk) {
+    var m = /^mesaj\/(\d+)$/.exec(lk || '');
+    if (m) { window.open(String(C.ajax || '/wp-admin/admin-ajax.php').replace(/admin-ajax\.php.*$/, 'post.php?post=' + m[1] + '&action=edit'), '_blank'); return; }
+    go(lk || 'dash');
+  }
   function kaseGuncelle(j) {
     [B.settings, st.forms.S].forEach(function (o) { if (o) { o.kase_url = j.kase_url + '?v=' + Date.now(); o.kase_ozel = j.kase_ozel; } });
     if (st.view === 'ayarlar') render();
@@ -1503,7 +1509,7 @@
         try {
           if (window.Notification && Notification.permission === 'granted') {
             var nt = new Notification(i.baslik, { body: i.mesaj || '', icon: C.logo.replace('logo.png', 'icon.png'), tag: 'rego-' + i.id });
-            nt.onclick = function () { window.focus(); bilOku([i.id]); go(i.link || 'dash'); nt.close(); };
+            nt.onclick = function () { window.focus(); bilOku([i.id]); bilGit(i.link); nt.close(); };
           }
         } catch (e) {}
       });
@@ -1683,7 +1689,7 @@
         if (st.menu && st.menu.classList.contains('bellmenu')) { closeMenu(); break; }
         openMenu(a, bellHtml()); st.menu.classList.add('bellmenu'); bilPoll();
         break;
-      case 'bil-ac': var lk = a.dataset.link; closeMenu(); bilOku([id]); go(lk || 'dash'); break;
+      case 'bil-ac': var lk = a.dataset.link; closeMenu(); bilOku([id]); bilGit(lk); break;
       case 'bil-hepsi': bilOku(null, true); break;
       case 'bil-izin':
         try { Notification.requestPermission().then(function (p) { toast(p === 'granted' ? 'Masaüstü bildirimleri açıldı' : 'Masaüstü bildirimlerine izin verilmedi', p !== 'granted'); if (st.menu) st.menu.innerHTML = bellHtml(); }); } catch (er) { fail(er); }
