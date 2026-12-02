@@ -1,6 +1,6 @@
 {
-  "version": "1.9.9",
-  "package": "https://github.com/ferit1/rego-panel/archive/d57cb19dc9813575c4f525572a07d0464f73a800.zip",
+  "version": "1.10.0",
+  "package": "https://github.com/ferit1/rego-panel/archive/dba9ddc083d24db5a13cb3c01bf6fa2e8d8ff804.zip",
   "date": "2026-12-02",
-  "notes": "Tüm listelerde (Müşteriler, Teklifler, Faturalar, Gelir-gider, Kargo, Kullanıcılar…) sütun başlığına tıklayarak sıralama: isim A-Z, tarih, tutar; ikinci tıklama ters sıralar, seçim hatırlanır."
+  "notes": "AlphaScan sayfasındaki video artık sitenin kendi sunucusundan oynatılır (güncellemeden sonra panel açıkken bir kez indirilir). Müşteriler listesine \"Eklenme\" tarihi sütunu eklendi; tarihe göre sıralanabilir."
 }
