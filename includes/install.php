@@ -238,7 +238,7 @@ function rego_panel_default_settings() {
 		'gider_kategorileri' => array( 'Kira', 'Maaş', 'SGK / Vergi', 'Elektrik, su, doğalgaz', 'İnternet ve telefon', 'Yakıt ve yol', 'Malzeme', 'Yazılım ve lisans', 'Bakım ve onarım', 'Diğer' ),
 		'gelir_kategorileri' => array( 'Hizmet bedeli', 'Cihaz satışı', 'Eğitim', 'Diğer' ),
 		'hesaplar'       => array( 'Banka', 'Nakit', 'Kredi kartı' ),
-		'gorevler'       => array( 'Satın alma', 'Patron / Genel müdür', 'Ar-Ge', 'Kalite', 'Üretim', 'Teknik / Mühendislik', 'Diğer' ),
+		'gorevler'       => array( 'Satın alma', 'Patron / Genel müdür', 'Ar-Ge', 'Kalite', 'Üretim', 'Bakım', 'Teknik / Mühendislik', 'Diğer' ),
 		'hazir_kalemler' => array(
 			array( 'ad' => "3D Lazer Tarama ve\nTersine Mühendislik Hizmeti", 'birim' => 'Adet', 'fiyat' => 300, 'para' => '€', 'teslim' => '3 Gün' ),
 			array( 'ad' => '3D Lazer Tarama Hizmeti', 'birim' => 'Adet', 'fiyat' => 0, 'para' => '€', 'teslim' => '' ),
@@ -328,6 +328,7 @@ function rego_panel_activate() {
 	rego_panel_migrate_v10();
 	rego_panel_migrate_v11();
 	rego_panel_migrate_v12();
+	rego_panel_migrate_v18();
 	if ( function_exists( 'rego_blog_cta_duzelt' ) ) {
 		did_action( 'init' ) ? rego_blog_cta_duzelt() : add_action( 'init', 'rego_blog_cta_duzelt', 20 );
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
@@ -475,5 +476,20 @@ function rego_panel_migrate_v12() {
 	}
 	$i = array_search( 'CNC İşleme', $s['hizmetler'], true );
 	array_splice( $s['hizmetler'], false === $i ? count( $s['hizmetler'] ) : $i + 1, 0, array( '3D Baskı' ) );
+	update_option( 'rego_panel_settings', $s );
+}
+
+/** Add "Bakım" to the contact roles (after Üretim). */
+function rego_panel_migrate_v18() {
+	$s = get_option( 'rego_panel_settings' );
+	if ( ! is_array( $s ) || empty( $s['gorevler'] ) || ! is_array( $s['gorevler'] ) || in_array( 'Bakım', $s['gorevler'], true ) ) {
+		return;
+	}
+	$i = array_search( 'Üretim', $s['gorevler'], true );
+	if ( false === $i ) {
+		$i = array_search( 'Diğer', $s['gorevler'], true );
+		$i = false === $i ? count( $s['gorevler'] ) - 1 : $i - 1;
+	}
+	array_splice( $s['gorevler'], $i + 1, 0, array( 'Bakım' ) );
 	update_option( 'rego_panel_settings', $s );
 }
