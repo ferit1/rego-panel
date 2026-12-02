@@ -72,10 +72,16 @@ function rego_form_handler() {
 	$body .= "\nKVKK Aydınlatma Metni: okundu ve onaylandı (" . current_time( 'd.m.Y H:i' ) . ")";
 	$body .= "\nSayfa: " . $page . "\nIP: " . $ip . "\nTarih: " . current_time( 'mysql' );
 
+	$firma = '';
+	foreach ( $clean as $k => $v ) {
+		if ( ! $firma && preg_match( '/^firma/iu', $k ) && '' !== trim( $v ) ) {
+			$firma = trim( $v );
+		}
+	}
 	wp_insert_post( array(
 		'post_type'    => 'rego_mesaj',
 		'post_status'  => 'private',
-		'post_title'   => ( $name ? $name : $email ) . ' – ' . current_time( 'd.m.Y H:i' ),
+		'post_title'   => ( $name ? $name : $email ) . ( $firma ? ' (' . $firma . ')' : '' ) . ' – ' . current_time( 'd.m.Y H:i' ),
 		'post_content' => $body,
 	) );
 
@@ -121,7 +127,7 @@ function rego_send_form_mail( $fields, $name, $email, $page ) {
 		'Reply-To: ' . ( $name ? $name : $email ) . ' <' . $email . '>',
 	);
 	try {
-		return wp_mail( rego_form_recipients(), 'Yeni teklif talebi: ' . ( $name ? $name : $email ), $html, $headers );
+		return wp_mail( rego_form_recipients(), 'Yeni teklif talebi: ' . ( $name ? $name : $email ) . ( ! empty( $fields['Firma'] ) ? ' (' . $fields['Firma'] . ')' : '' ), $html, $headers );
 	} catch ( Throwable $e ) {
 		error_log( 'rego_form mail: ' . $e->getMessage() );
 		return false;

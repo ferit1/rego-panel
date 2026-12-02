@@ -321,6 +321,12 @@
       var note=f.querySelector('.note,#note,#cnote,#mnote')||f.parentNode.querySelector('#note,#cnote');
       var sel=f.querySelector('select'),msg=f.querySelector('textarea');
       if(sel){var cur=sel.value==='Cihaz Satışı · Fiyat Teklifi'?'Cihaz Satışı':sel.value;sel.innerHTML=HIZMET.map(function(h){return '<option>'+h.replace(/&/g,'&amp;')+'</option>'}).join('');sel.value=HIZMET.indexOf(cur)>-1?cur:HIZMET[0]}
+      // "Firma" field right after the name (forms saved before it existed get it here too)
+      if(![].some.call(f.querySelectorAll('label'),function(l){return /^firma/i.test(l.textContent.trim())})){
+        var adI=f.querySelector('input[autocomplete="name"]'),adF=adI&&adI.closest('.field');
+        if(adF){var fid=(adI.id||'x').replace(/-?ad$/,'')+'-firma';adF.insertAdjacentHTML('afterend','<div class="field"><label for="'+fid+'">Firma</label><input autocomplete="organization" id="'+fid+'"></div>')}
+        if(sel){var hf=sel.closest('.field');if(hf)hf.classList.add('full')}
+      }
       if(!f.querySelector('input[name="rg_web"]'))f.insertAdjacentHTML('beforeend','<input type="text" name="rg_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
       /* KVKK consent + Google reCAPTCHA ("Ben robot değilim"), placed above the send button */
       var sub=f.querySelector('button[type=submit],button.btn'),slot=sub?(sub.closest('.field')||sub):null,rc=null;
