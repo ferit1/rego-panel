@@ -73,4 +73,4 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum sayfası için otomatik güncelleme şimdilik yok; kullanıcı “indir yükle yaparım” dedi.
 
-Son yayınlanan sürüm: **1.9.6** (2026-12-01), Rego Site **1.9.2**
+Son yayınlanan sürüm: **1.9.6** (2026-12-01), Rego Site **1.9.3**

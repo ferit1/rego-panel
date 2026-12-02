@@ -301,13 +301,26 @@
   (function(){var toc=$('.toc'),hs=$$('.prose h2');if(!toc||hs.length<3)return;var ol=toc.querySelector('ol');hs.forEach(function(x,i){if(!x.id)x.id='b-'+(i+1);var li=D.createElement('li'),a=D.createElement('a');a.href='#'+x.id;a.textContent=x.textContent;a.addEventListener('click',function(e){e.preventDefault();x.scrollIntoView({behavior:'smooth',block:'start'})});li.appendChild(a);ol.appendChild(li)});toc.hidden=false})();
   $$('.prose img').forEach(function(im){im.addEventListener('error',function(){var f=im.closest('figure');(f||im).style.display='none'})});
 
-  /* ---------- forms (home + contact page) ---------- */
-  (function(){
-    var q=new URLSearchParams(location.search),talep=q.get('talep'),cihaz=q.get('cihaz');
-    $$('form#form, form#cform').forEach(function(f){
-      var note=f.querySelector('.note,#note,#cnote')||f.parentNode.querySelector('#note,#cnote');
+  /* ---------- forms (home + contact page + pop-up) ---------- */
+  var HIZMET=['3D Tarama','Tersine Mühendislik','Kalite Kontrol','Eğitim & Danışmanlık','Fiyat Teklifi','Cihaz Satışı','Cihaz Demosu','Diğer'];
+  /* Pre-select the service from the request (?talep=, ?cihaz=) or from the page the visitor is on. */
+  function rgOnSecim(f,talep,cihaz,yol){
+    var sel=f.querySelector('select'),msg=f.querySelector('textarea');if(!sel)return;
+    var v='';
+    if(talep)v=talep==='demo'?'Cihaz Demosu':'Cihaz Satışı';
+    else if(/\/cihazlar\//.test(yol))v='Cihaz Satışı';
+    else if(/tersine/.test(yol))v='Tersine Mühendislik';
+    else if(/kalite/.test(yol))v='Kalite Kontrol';
+    else if(/egitim|danisman/.test(yol))v='Eğitim & Danışmanlık';
+    else if(/3d-tarama|tarama/.test(yol))v='3D Tarama';
+    if(v)sel.value=v;
+    if(talep&&msg&&!msg.value)msg.value=(cihaz?cihaz+' için ':'Tarama cihazları için ')+(talep==='demo'?'demo talep ediyorum.':'fiyat teklifi almak istiyorum.');
+  }
+  function rgForm(f){
+      if(f._rgf)return;f._rgf=1;
+      var note=f.querySelector('.note,#note,#cnote,#mnote')||f.parentNode.querySelector('#note,#cnote');
       var sel=f.querySelector('select'),msg=f.querySelector('textarea');
-      if(talep&&sel){sel.value=talep==='demo'?'Cihaz Demosu':'Cihaz Satışı · Fiyat Teklifi';if(msg&&!msg.value)msg.value=(cihaz?cihaz+' için ':'Tarama cihazları için ')+(talep==='demo'?'demo talep ediyorum.':'fiyat teklifi almak istiyorum.');setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'})},400)}
+      if(sel){var cur=sel.value==='Cihaz Satışı · Fiyat Teklifi'?'Cihaz Satışı':sel.value;sel.innerHTML=HIZMET.map(function(h){return '<option>'+h.replace(/&/g,'&amp;')+'</option>'}).join('');sel.value=HIZMET.indexOf(cur)>-1?cur:HIZMET[0]}
       if(!f.querySelector('input[name="rg_web"]'))f.insertAdjacentHTML('beforeend','<input type="text" name="rg_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
       /* KVKK consent + Google reCAPTCHA ("Ben robot değilim"), placed above the send button */
       var sub=f.querySelector('button[type=submit],button.btn'),slot=sub?(sub.closest('.field')||sub):null,rc=null;
@@ -341,6 +354,56 @@
           else{if(note)note.textContent=(j&&j.data&&j.data.msg)||'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da bizi arayın.';newQ()}
         }).catch(function(e){if(note)note.textContent='Mesaj gönderilemedi. Lütfen bizi arayın: 0850 242 42 63'+(e&&e.message?' ('+e.message+')':'')}).then(function(){if(btn)btn.disabled=false});
       });
+  }
+  (function(){
+    var q=new URLSearchParams(location.search),talep=q.get('talep'),cihaz=q.get('cihaz');
+    $$('form#form, form#cform').forEach(function(f){
+      rgForm(f);
+      if(talep){rgOnSecim(f,talep,cihaz,'');setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'})},400)}
     });
+  })();
+
+  /* ---------- "Teklif alın" / quote links open the form in a pop-up ---------- */
+  (function(){
+    var md=null,son=null;
+    function kur(){
+      md=D.createElement('div');md.className='rg-fm';md.hidden=true;md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');md.setAttribute('aria-labelledby','rg-fm-h');
+      md.innerHTML='<div class="rg-fm-bg" data-kapat></div><div class="rg-fm-box"><button type="button" class="rg-fm-x" data-kapat aria-label="Kapat">×</button>'+
+        '<p class="rg-fm-ust">Teklif formu</p><h2 id="rg-fm-h">İhtiyacınızı konuşalım, size en <em>doğru</em> çözümü birlikte bulalım.</h2>'+
+        '<form id="mform" novalidate><div class="field"><label for="m-ad">Ad soyad</label><input autocomplete="name" id="m-ad" required></div>'+
+        '<div class="field"><label for="m-tel">Telefon</label><input autocomplete="tel" id="m-tel" inputmode="tel" type="tel"></div>'+
+        '<div class="field"><label for="m-mail">E-posta</label><input autocomplete="email" id="m-mail" required type="email"></div>'+
+        '<div class="field"><label for="m-hizmet">Hizmet</label><select id="m-hizmet"></select></div>'+
+        '<div class="field full"><label for="m-msg">Projeniz</label><textarea id="m-msg" placeholder="Parçanın boyutu, malzemesi ve ne yapılmasını istediğiniz"></textarea></div>'+
+        '<div class="field full"><button class="btn" type="submit">Gönder</button></div><p class="note" id="mnote" role="status"></p></form></div>';
+      D.body.appendChild(md);
+      rgForm(md.querySelector('form'));
+      md.addEventListener('click',function(e){if(e.target.closest('[data-kapat]'))kapat()});
+      md.addEventListener('keydown',function(e){
+        if(e.key==='Escape'){e.preventDefault();kapat()}
+        if(e.key==='Tab'){var fs=[].filter.call(md.querySelectorAll('button,input,select,textarea,a[href],iframe'),function(x){return x.offsetParent!==null&&!x.disabled});if(!fs.length)return;var a=fs[0],b=fs[fs.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&D.activeElement===b){e.preventDefault();a.focus()}}
+      });
+    }
+    function ac(talep,cihaz){
+      if(!md)kur();
+      var nv=D.getElementById('nav');if(nv){nv.classList.remove('open','mega-open')}
+      son=D.activeElement;var f=md.querySelector('form'),n=md.querySelector('#mnote');
+      if(n&&/Teşekkürler/.test(n.textContent))n.textContent='';
+      rgOnSecim(f,talep,cihaz,location.pathname);
+      md.hidden=false;D.documentElement.classList.add('rg-fm-acik');
+      setTimeout(function(){md.classList.add('on');var i=md.querySelector('#m-ad');if(i)i.focus({preventScroll:true})},10);
+    }
+    function kapat(){if(!md||md.hidden)return;md.classList.remove('on');D.documentElement.classList.remove('rg-fm-acik');setTimeout(function(){md.hidden=true},200);if(son&&son.focus)son.focus()}
+    D.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a||(md&&md.contains(a)))return;
+      var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(_){return}
+      if(u.origin!==location.origin||!/\/iletisim\/?$/.test(u.pathname))return;
+      var talep=u.searchParams.get('talep'),txt=(a.textContent||'').toLocaleLowerCase('tr');
+      // Quote / demo links only; the plain "İletişim" menu link still opens the contact page.
+      if(!talep&&!a.classList.contains('nv-btn')&&!/teklif|demo|fiyat|başvur|form|görüş/.test(txt))return;
+      e.preventDefault();e.stopPropagation();ac(talep,u.searchParams.get('cihaz'));
+    },true);
+    W.rgTeklifFormu=ac;
   })();
 })();

@@ -7,3 +7,20 @@
 :root body .nv-dg .im{aspect-ratio:auto}
 :root body .nv-dg .im .elementor-widget-image,:root body .nv-dg .im .elementor-widget-container{width:100%}
 :root body .nv-dg .im img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:4px}
+
+/* quote form pop-up (1.9.3) */
+html.rg-fm-acik{overflow:hidden}
+:root body .rg-fm{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px}
+:root body .rg-fm[hidden]{display:none}
+:root body .rg-fm-bg{position:absolute;inset:0;background:rgba(8,9,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+:root body .rg-fm-box{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .2s,transform .2s}
+:root body .rg-fm.on .rg-fm-bg{opacity:1}
+:root body .rg-fm.on .rg-fm-box{opacity:1;transform:none}
+:root body .rg-fm-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
+:root body .rg-fm-x:hover{background:rgba(255,255,255,.08)}
+:root body .rg-fm-ust{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:600;display:flex;align-items:center;gap:8px}
+:root body .rg-fm-ust::before{content:'';width:8px;height:8px;background:var(--green);border-radius:1px}
+:root body .rg-fm h2{margin:0 0 22px;padding-right:40px;color:var(--fg);font-size:clamp(22px,3vw,32px);line-height:1.15;font-weight:500}
+:root body .rg-fm h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400}
+:root body .rg-fm input,:root body .rg-fm select,:root body .rg-fm textarea{background:#1c1d1d;border:1px solid rgba(255,255,255,.06)}
+:root body .rg-fm input:focus,:root body .rg-fm select:focus,:root body .rg-fm textarea:focus{border-color:var(--green)}
