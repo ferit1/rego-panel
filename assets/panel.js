@@ -267,7 +267,58 @@
     $$('.nav').forEach(function (b) { if (b.dataset.go === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (AFTER[v]) AFTER[v]();
     $$('textarea[data-auto]').forEach(autosize);
+    tabloSirala();
   }
+
+  /* ---- Sortable list tables: click a column header to sort (again to reverse); remembered per page. ---- */
+  var SIRA = (function () { try { return JSON.parse(localStorage.getItem('rego_sira') || '{}'); } catch (e) { return {}; } })();
+  function siraDeger(td) {
+    if (!td) return null;
+    if (td.hasAttribute('data-sort')) return td.getAttribute('data-sort');
+    var t = td.textContent.replace(/\s+/g, ' ').trim();
+    if (!t || t === '—' || t === '-') return null;
+    var m = /^(\d{1,2}) ([A-Za-zÇĞİÖŞÜçğıöşü]{3})[a-zçğıöşü]* (\d{4})/.exec(t);
+    if (m) { var ay = AY.findIndex(function (x) { return x.toLocaleLowerCase('tr') === m[2].toLocaleLowerCase('tr'); }); if (ay > -1) return +new Date(+m[3], ay, +m[1]); }
+    m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(t);
+    if (m) return +new Date(+m[3], +m[2] - 1, +m[1]);
+    m = /^([-+−]?\s?[\d.]+(?:,\d+)?)\s*(?:[₺$€£]|TL|USD|EUR)?(?:\s|$)/.exec(t);
+    if (m && /\d/.test(m[1]) && !/\d/.test(t.slice(m[0].length))) return parseNum(m[1].replace('−', '-').replace(/\s/g, ''));
+    return t.toLocaleLowerCase('tr');
+  }
+  function tabloSirala() {
+    $$('#view table.t').forEach(function (tb, ti) {
+      var key = st.view + '#' + ti, ths = tb.querySelectorAll('thead th');
+      [].forEach.call(ths, function (th, ci) {
+        if (!th.textContent.trim()) return;
+        th.classList.add('sir'); th.setAttribute('role', 'button'); th.setAttribute('tabindex', '0'); th.title = 'Sırala';
+        th.dataset.sirK = key; th.dataset.sirC = ci;
+      });
+      var cur = SIRA[key];
+      if (cur && ths[cur.c]) siraUygula(tb, cur.c, cur.d);
+    });
+  }
+  function siraUygula(tb, c, d) {
+    var body = tb.tBodies[0]; if (!body) return;
+    var rows = [].slice.call(body.rows), bos = rows.filter(function (r) { return r.cells.length < 2; });
+    rows = rows.filter(function (r) { return r.cells.length >= 2; });
+    rows.sort(function (a, b) {
+      var x = siraDeger(a.cells[c]), y = siraDeger(b.cells[c]);
+      if (x === null && y === null) return 0; if (x === null) return 1; if (y === null) return -1;
+      var r = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'tr', { numeric: true });
+      return d === 'desc' ? -r : r;
+    });
+    rows.concat(bos).forEach(function (r) { body.appendChild(r); });
+    [].forEach.call(tb.querySelectorAll('thead th'), function (th, i) { th.classList.toggle('asc', i === c && d === 'asc'); th.classList.toggle('desc', i === c && d === 'desc'); });
+  }
+  function siraTikla(th) {
+    var key = th.dataset.sirK, c = +th.dataset.sirC, cur = SIRA[key];
+    var d = cur && cur.c === c ? (cur.d === 'asc' ? 'desc' : 'asc') : 'asc';
+    SIRA[key] = { c: c, d: d };
+    try { localStorage.setItem('rego_sira', JSON.stringify(SIRA)); } catch (e) {}
+    siraUygula(th.closest('table'), c, d);
+  }
+  document.addEventListener('click', function (e) { var th = e.target.closest && e.target.closest('th.sir'); if (th) { e.preventDefault(); siraTikla(th); } });
+  document.addEventListener('keydown', function (e) { var th = e.target.closest && e.target.closest('th.sir'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); siraTikla(th); } });
 
   function route() {
     var h = (location.hash || '#dash').slice(1).split('/');

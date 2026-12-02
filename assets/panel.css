@@ -340,3 +340,11 @@ label.f textarea,textarea.inp{resize:vertical;line-height:1.5}
 .kase-ay{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .kase-on{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 16px;min-width:200px;min-height:90px;display:flex;align-items:center;justify-content:center}
 .kase-on img{max-width:260px;max-height:130px;display:block}
+
+/* sortable table headers */
+table.t th.sir{cursor:pointer;user-select:none;white-space:nowrap}
+table.t th.sir:hover{color:var(--ink,#111)}
+table.t th.sir::after{content:'⇅';margin-left:6px;opacity:.35;font-size:.95em}
+table.t th.sir.asc::after{content:'▲';opacity:.9;font-size:.75em}
+table.t th.sir.desc::after{content:'▼';opacity:.9;font-size:.75em}
+table.t th.sir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
