@@ -1,6 +1,6 @@
 {
-  "version": "1.9.7",
-  "package": "https://github.com/ferit1/rego-panel/archive/8d1cdef9b513fa8f3f3e49405de3adbc07d6ab4a.zip",
+  "version": "1.9.8",
+  "package": "https://github.com/ferit1/rego-panel/archive/2c7dd0a1a08beb8796293749efc3332fda001409.zip",
   "date": "2026-12-02",
-  "notes": "Web sitesindeki formdan mesaj gelince yönetici ve satış kullanıcılarına panel bildirimi (zil + masaüstü bildirimi) gider; tıklayınca mesaj açılır. WhatsApp bildirimi açıldığında oradan da gönderilir."
+  "notes": "Müşteri kişilerinin görev listesine \"Bakım\" eklendi."
 }
