@@ -262,6 +262,8 @@
   })();
 
   /* ---------- reference logos: duplicate once for the marquee ---------- */
+  /* logos move with a CSS animation, so lazy loaders never see them come into view: load them all now */
+  $$('.logos-row img').forEach(function(i){['src','srcset','sizes'].forEach(function(a){var v=i.getAttribute('data-lazy-'+a)||i.getAttribute('data-'+a);if(v&&v.indexOf('data:')!==0)i.setAttribute(a,v)});i.loading='eager';i.removeAttribute('data-lazy-src');i.removeAttribute('data-src');i.classList.remove('lazyload','lazy','perfmatters-lazy','litespeed-loaded');i.style.opacity='';if(i.decode)i.decode().catch(function(){})});
   if(!EDIT)$$('.logos-row').forEach(function(r){if(r.dataset.dup)return;r.dataset.dup=1;[].slice.call(r.children).forEach(function(c){var x=c.cloneNode(true);x.setAttribute('aria-hidden','true');$$('img',x).forEach(function(i){i.alt=''});r.appendChild(x)})});
 
   /* ---------- lightbox ---------- */

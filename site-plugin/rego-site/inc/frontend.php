@@ -276,3 +276,31 @@ add_filter( 'wp_content_img_tag', function ( $t ) {
 	}
 	return $t;
 }, 20 );
+
+/* Reference logos slide in with a CSS animation, which lazy loading does not notice: load them straight away. */
+function rego_logo_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$ids = array();
+		$map = rego_media_map();
+		foreach ( array( '69870f8e41342f88abb862e27400d708', '1a6467686a4997526bfd55cf7205542c', '0ee1057a615980d22ee5a5c94adbd425', '1ca42d5575041140fc96f6f13aa4a2db', 'ffe0045526a24fc3fb41c9d8fbb9b562', 'ed0acada44285cfaf580ea0c97703a46', 'bd0f4222847bb86e5b951cbb5276ae03', '0b91c949a0cec60b857e8d1931f7d12e', 'daa762a35c9d7967302478672d502429', 'c116ee424647d4b318663959902b0d38', '0c3e88751128c6bbcb95e4890bf6f8f3', '45251830b3f160830dcdc01b49156168', 'd9c0f46216276199a33736392e55d4b7', 'c65fb8da0b13de522964b68b380e6139', '2bf18b40e87f76d89b34e45a7e415e33', '66f09327e49135a3b0d4e5dde416b3fb' ) as $b ) {
+			if ( ! empty( $map[ $b ]['id'] ) ) {
+				$ids[ (int) $map[ $b ]['id'] ] = true;
+			}
+		}
+	}
+	return $ids;
+}
+add_filter( 'wp_get_attachment_image_attributes', function ( $a, $att ) {
+	if ( $att && isset( rego_logo_ids()[ (int) $att->ID ] ) ) {
+		$a['loading'] = 'eager';
+		unset( $a['sizes'] );
+	}
+	return $a;
+}, 20, 2 );
+add_filter( 'wp_content_img_tag', function ( $t, $ctx, $id ) {
+	if ( $id && isset( rego_logo_ids()[ (int) $id ] ) ) {
+		$t = str_replace( ' loading="lazy"', ' loading="eager"', $t );
+	}
+	return $t;
+}, 30, 3 );
