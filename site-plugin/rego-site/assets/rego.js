@@ -50,14 +50,19 @@
     var bg=nav.querySelector('.burger'),ddb=nav.querySelector('.nv-dd'),ht=null;
     function mega(o){nav.classList.toggle('mega-open',o);if(ddb)ddb.setAttribute('aria-expanded',o)}
     var hov=window.matchMedia('(hover:hover)').matches;
+    var tbs=nav.querySelectorAll('.nv-tab'),pns=nav.querySelectorAll('.nv-pane');
+    function sekme(i){[].forEach.call(tbs,function(x,j){x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i);if(pns[j])pns[j].classList.toggle('on',j===i)})}
+    [].forEach.call(tbs,function(t,i){t.addEventListener('mouseenter',function(){sekme(i)});t.addEventListener('click',function(e){e.stopPropagation();sekme(i)})});
+    function ac(i){return function(){clearTimeout(ht);if(i!=null)sekme(i);mega(true)}}
+    function kapat(){ht=setTimeout(function(){mega(false)},180)}
     if(ddb){
-      ddb.addEventListener('click',function(e){e.stopPropagation();mega(hov?true:!nav.classList.contains('mega-open'))});
-      if(hov){[ddb,nav.querySelector('.nv-mega')].forEach(function(el){if(!el)return;el.addEventListener('mouseenter',function(){clearTimeout(ht);mega(true)});el.addEventListener('mouseleave',function(){ht=setTimeout(function(){mega(false)},180)})})}
+      ddb.addEventListener('click',function(e){e.stopPropagation();sekme(0);mega(hov?true:!nav.classList.contains('mega-open'))});
+      if(hov){ddb.addEventListener('mouseenter',ac(0));ddb.addEventListener('mouseleave',kapat);var mg=nav.querySelector('.nv-mega');if(mg){mg.addEventListener('mouseenter',ac(null));mg.addEventListener('mouseleave',kapat)}}
     }
+    // "Cihazlar" in the top bar: hovering opens the same menu on the scanner tab (clicking still goes to /cihazlar/).
+    if(hov){[].forEach.call(nav.querySelectorAll('.nv-lnk'),function(a){if(!/\/cihazlar\/?$/.test(a.getAttribute('href')||'')||a.classList.contains('nv-dd'))return;a.setAttribute('aria-haspopup','true');a.addEventListener('mouseenter',ac(1));a.addEventListener('mouseleave',kapat)})}
     D.addEventListener('click',function(e){if(!nav.contains(e.target))mega(false)});
     D.addEventListener('keydown',function(e){if(e.key==='Escape')mega(false)});
-    var tbs=nav.querySelectorAll('.nv-tab'),pns=nav.querySelectorAll('.nv-pane');
-    [].forEach.call(tbs,function(t,i){function on(){[].forEach.call(tbs,function(x,j){x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i);if(pns[j])pns[j].classList.toggle('on',j===i)})}t.addEventListener('mouseenter',on);t.addEventListener('click',function(e){e.stopPropagation();on()})});
     if(bg)bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
     nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');if(bg)bg.setAttribute('aria-expanded',false);mega(false)})});
     // active item from the current URL
