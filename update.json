@@ -1,6 +1,6 @@
 {
-  "version": "1.10.1",
-  "package": "https://github.com/ferit1/rego-panel/archive/e0aec6517077af2ae2955c589d8468f08a35002a.zip",
+  "version": "1.10.2",
+  "package": "https://github.com/ferit1/rego-panel/archive/3dff72a191b842d332bda1471789429bdde8a1bf.zip",
   "date": "2026-12-02",
-  "notes": "Rego Site 1.9.2: üst menüde \"Cihazlar\"ın üzerine gelince açılır menü doğrudan Tarama cihazları sekmesinde açılır; tıklayınca yine Cihazlar sayfasına gider."
+  "notes": "Rego Site 1.9.3: \"Teklif alın\", \"Teklif iste\", \"Demo talep et\" gibi bağlantılar ziyaretçiyi başka sayfaya göndermeden teklif formunu açılır pencerede gösterir; hizmet, bulunulan sayfaya göre seçili gelir. Hizmet listesinde \"Fiyat Teklifi\" ve \"Cihaz Satışı\" ayrı seçenek oldu."
 }
