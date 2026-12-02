@@ -1,6 +1,6 @@
 {
-  "version": "1.10.3",
-  "package": "https://github.com/ferit1/rego-panel/archive/f154e4b681b5ca3d5433b8bcdd31a88235c68064.zip",
-  "date": "2026-12-02",
-  "notes": "Rego Site 1.9.4: tüm teklif formlarına (ana sayfa, İletişim, açılır pencere) \"Firma\" alanı eklendi; firma adı mesaj başlığında, e-posta konusunda ve panel bildiriminde görünür."
+  "version": "1.10.4",
+  "package": "https://github.com/ferit1/rego-panel/archive/9cf901d3a1fe06198fddb064a88a6e030e57c450.zip",
+  "notes": "Diş blog yazılarının görsellerine sağ alta REGO logosu eklendi.",
+  "date": "2026-12-02"
 }
