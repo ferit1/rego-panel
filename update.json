@@ -1,6 +1,6 @@
 {
-  "version": "1.10.4",
-  "package": "https://github.com/ferit1/rego-panel/archive/9cf901d3a1fe06198fddb064a88a6e030e57c450.zip",
-  "notes": "Diş blog yazılarının görsellerine sağ alta REGO logosu eklendi.",
+  "version": "1.10.5",
+  "package": "https://github.com/ferit1/rego-panel/archive/5643d767702f17a096a17c19bb359959a8765339.zip",
+  "notes": "Ana sayfadaki referans logolarının bir kısmı boş görünüyordu; artık hepsi hemen yükleniyor (Rego Site 1.9.5).",
   "date": "2026-12-02"
 }
