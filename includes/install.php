@@ -334,7 +334,7 @@ function rego_panel_activate() {
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
 			did_action( 'init' ) ? rego_form_eski_temizle() : add_action( 'init', 'rego_form_eski_temizle', 22 );
 		}
-		if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '15', '<' ) ) {
+		if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '19', '<' ) ) {
 			did_action( 'init' ) ? rego_blog_gorsel_yenile() : add_action( 'init', 'rego_blog_gorsel_yenile', 21 );
 		}
 	}

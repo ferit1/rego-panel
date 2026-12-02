@@ -214,7 +214,7 @@ function rego_blog_gorsel_yenile() {
 			continue;
 		}
 		wp_update_attachment_metadata( $a->ID, wp_generate_attachment_metadata( $a->ID, $dst ) );
-		$yeni[ $a->ID ] = wp_get_attachment_image_url( $a->ID, 'large' );
+		$yeni[ $a->ID ] = add_query_arg( 'v', time(), wp_get_attachment_image_url( $a->ID, 'large' ) );
 	}
 	if ( ! $yeni ) {
 		return 0;
