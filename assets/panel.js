@@ -583,15 +583,15 @@
   VIEWS.musteri = function () {
     var fin = can('rego_finans') && B.data.fatura;
     var rows = list('musteri').filter(function (m) { return match([m.firma, m.sehir, m.email, m.tel, m.sektor].concat(kisilerOf(m.id).map(function (k) { return k.ad + ' ' + k.gorev + ' ' + k.tel; })).join(' ')); });
-    var head = '<tr><th>Firma</th><th>İlgili kişi</th><th>Telefon</th><th>E-posta</th><th>Şehir</th><th class="r">Proje</th>' + (can('rego_teklif') ? '<th class="r">Teklif</th>' : '') + (fin ? '<th class="r">Açık bakiye</th>' : '') + '</tr>';
+    var head = '<tr><th>Firma</th><th>İlgili kişi</th><th>Telefon</th><th>E-posta</th><th>Şehir</th><th class="r">Proje</th>' + (can('rego_teklif') ? '<th class="r">Teklif</th>' : '') + (fin ? '<th class="r">Açık bakiye</th>' : '') + '<th>Eklenme</th></tr>';
     var body = rows.map(function (m) {
       var pc = list('proje').filter(function (p) { return p.musteri_id === m.id; }).length;
       var tc = list('teklif').filter(function (t) { return t.musteri_id === m.id; }).length;
       var bak = fin ? sumTxt(sumBy(list('fatura').filter(function (f) { return f.musteri_id === m.id && !f.odendi; }).map(fv))) : '';
       return '<tr class="click" data-act="musteri-edit" data-id="' + m.id + '"><td><div class="strong">' + esc(m.firma) + '</div><div class="small muted">' + esc(m.sektor || '') + '</div></td><td>' + kisiOzet(m.id) + '</td><td class="mono">' + esc(m.tel || '—') + '</td><td>' + esc(m.email || '—') + '</td><td>' + esc(m.sehir || '—') + '</td><td class="r num">' + pc + '</td>' +
-        (can('rego_teklif') ? '<td class="r num">' + tc + '</td>' : '') + (fin ? '<td class="r num' + (bak !== '—' ? ' strong' : '') + '">' + esc(bak) + '</td>' : '') + '</tr>';
+        (can('rego_teklif') ? '<td class="r num">' + tc + '</td>' : '') + (fin ? '<td class="r num' + (bak !== '—' ? ' strong' : '') + '">' + esc(bak) + '</td>' : '') + '<td class="small muted" data-sort="' + esc(String(m.created_at || '')) + '" style="white-space:nowrap">' + (m.created_at ? fmtD(String(m.created_at).slice(0, 10)) : '—') + '</td></tr>';
     }).join('');
-    var cols = 6 + (can('rego_teklif') ? 1 : 0) + (fin ? 1 : 0);
+    var cols = 7 + (can('rego_teklif') ? 1 : 0) + (fin ? 1 : 0);
     return '<div class="head"><div><h1>Müşteriler</h1><p class="sub">' + list('musteri').length + ' firma kayıtlı' + (st.q ? ' · “' + esc(st.q) + '” ile filtreli' : '') + '</p></div>' +
       (can('rego_musteri_edit') ? '<button class="btn primary" type="button" data-act="musteri-new">+ Müşteri ekle</button>' : '') + '</div>' +
       '<section class="panel"><div class="tablewrap"><table class="t"><thead>' + head + '</thead><tbody>' +

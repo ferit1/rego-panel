@@ -21,6 +21,83 @@ function rego_cihaz_videolari() {
 	);
 }
 
+/*
+ * Videos hosted on the site itself. The manufacturer's server does not always let other sites play its files,
+ * so these are downloaded once (from a fixed commit of the panel's GitHub repo) into uploads/rego-panel/video.
+ */
+define( 'REGO_MEDYA_SHA', '5107eb7bd77d61300546d4d1175ca5427a7f854e' );
+function rego_cv_yerel_liste() {
+	return array(
+		'alphascan' => array( 'video' => 'alphascan.mp4', 'kapak' => 'alphascan-kapak.jpg' ),
+	);
+}
+function rego_cv_dizin() {
+	$u = wp_upload_dir();
+	return array( trailingslashit( $u['basedir'] ) . 'rego-panel/video/', trailingslashit( $u['baseurl'] ) . 'rego-panel/video/' );
+}
+function rego_cv_kaynak( $dosya ) {
+	return 'https://raw.githubusercontent.com/ferit1/rego-panel/' . REGO_MEDYA_SHA . '/medya/' . rawurlencode( $dosya );
+}
+/** Downloads missing local videos (one file per run, so a request never waits long). */
+function rego_cv_indir() {
+	if ( get_transient( 'rego_cv_kilit' ) ) {
+		return;
+	}
+	list( $dir ) = rego_cv_dizin();
+	foreach ( rego_cv_yerel_liste() as $v ) {
+		foreach ( array( $v['kapak'], $v['video'] ) as $f ) {
+			if ( file_exists( $dir . $f ) ) {
+				continue;
+			}
+			$fail = (int) get_option( 'rego_cv_hata_' . md5( $f ), 0 );
+			if ( $fail && time() - $fail < HOUR_IN_SECONDS ) {
+				continue; // try again in an hour
+			}
+			set_transient( 'rego_cv_kilit', 1, 5 * MINUTE_IN_SECONDS );
+			wp_mkdir_p( $dir );
+			$tmp = $dir . $f . '.part';
+			$res = wp_remote_get( rego_cv_kaynak( $f ), array( 'timeout' => 180, 'stream' => true, 'filename' => $tmp ) );
+			$ok  = ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) && file_exists( $tmp ) && filesize( $tmp ) > 1000;
+			if ( $ok && @rename( $tmp, $dir . $f ) ) {
+				delete_option( 'rego_cv_hata_' . md5( $f ) );
+			} else {
+				@unlink( $tmp );
+				update_option( 'rego_cv_hata_' . md5( $f ), time(), false );
+			}
+			delete_transient( 'rego_cv_kilit' );
+			return;
+		}
+	}
+}
+add_action( 'admin_init', 'rego_cv_indir' );
+add_action( 'rego_hatirlatma_cron', 'rego_cv_indir' );
+add_action( 'init', function () {
+	if ( is_user_logged_in() && current_user_can( 'rego_ayarlar' ) ) {
+		rego_cv_indir();
+	}
+}, 100 );
+
+/** Local copy if present (falls back to the repo file, then to the manufacturer's). */
+function rego_cv_video( $slug, $c ) {
+	$l = rego_cv_yerel_liste();
+	if ( empty( $l[ $slug ] ) ) {
+		return $c;
+	}
+	list( $dir, $url ) = rego_cv_dizin();
+	foreach ( array( 'video', 'kapak' ) as $k ) {
+		$f = $l[ $slug ][ $k ];
+		if ( file_exists( $dir . $f ) ) {
+			$c[ $k ] = $url . $f . '?v=' . filemtime( $dir . $f );
+		} elseif ( 'kapak' === $k ) {
+			$c[ $k ] = rego_cv_kaynak( $f );
+		}
+	}
+	if ( ! file_exists( $dir . $l[ $slug ]['video'] ) ) {
+		$c['yedek'] = rego_cv_kaynak( $l[ $slug ]['video'] );
+	}
+	return $c;
+}
+
 function rego_cihaz_slug() {
 	$yol = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
 	return preg_match( '#^cihazlar/([a-z0-9-]+)$#', $yol, $m ) ? $m[1] : '';
@@ -35,7 +112,7 @@ add_action( 'wp_footer', function () {
 	if ( ! $slug || empty( $v[ $slug ] ) ) {
 		return;
 	}
-	$c = $v[ $slug ];
+	$c = rego_cv_video( $slug, $v[ $slug ] );
 	?>
 <template id="rego-cihaz-video-tpl">
 	<section class="rego-cv" aria-labelledby="rego-cv-h">
@@ -48,6 +125,7 @@ add_action( 'wp_footer', function () {
 			</div>
 			<div class="rego-cv-video">
 				<video controls playsinline preload="none"<?php echo $c['kapak'] ? ' poster="' . esc_url( $c['kapak'] ) . '"' : ''; ?>>
+					<?php if ( ! empty( $c['yedek'] ) ) : ?><source src="<?php echo esc_url( $c['yedek'] ); ?>" type="video/mp4"><?php endif; ?>
 					<source src="<?php echo esc_url( $c['video'] ); ?>" type="video/mp4">
 				</video>
 				<small>Video: InsVision (üretici)</small>
