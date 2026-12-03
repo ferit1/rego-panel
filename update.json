@@ -1,6 +1,6 @@
 {
-  "version": "1.10.9",
-  "package": "https://github.com/ferit1/rego-panel/archive/8e017096122b989ebc90a4fdf4c54e6817dd5a1a.zip",
-  "notes": "Sunum: Gazi Metal logosu referanslardan şimdilik kaldırıldı; Eka İnox boğum makinesi özel projesi eklendi (Rego Site 1.9.9).",
+  "version": "1.10.10",
+  "package": "https://github.com/ferit1/rego-panel/archive/458eb90c16a5b4b146b8cc75acf1c7f95230b071.zip",
+  "notes": "Sunum: Eka İnox boğum makinesi videosu kısaltıldı (kameranın kişiye döndüğü anlar çıkarıldı); Gazi Metal logosu referanslardan kaldırıldı (Rego Site 1.9.10).",
   "date": "2026-12-03"
 }
