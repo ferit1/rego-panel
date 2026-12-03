@@ -187,6 +187,26 @@
           (x.id ? '<span class="row" style="gap:10px"><span class="chip ' + (x.durum === 'publish' ? 'ok' : 'mute') + '">' + (dur[x.durum] || x.durum) + '</span><a href="' + esc(x.duzen) + '" target="_blank" rel="noopener">Düzenle</a></span>' : chip('mute', 'Eklenmedi')) + '</div>';
       }).join('') + '</div></section>';
   }
+  /* Ayarlar → Sunum: /sunum sayfasının slaytlarını panelden yükleme (cPanel gerekmez). */
+  function sunumBolum() {
+    if (!st.sunum) {
+      st.sunum = { yukleniyor: true };
+      api('sunum').then(function (j) { st.sunum = j; if (st.view === 'ayarlar') render(); }).catch(function () { st.sunum = { hata: true }; });
+      return '';
+    }
+    var s = st.sunum;
+    if (s.yukleniyor || s.hata) return '';
+    var bilgi = s.yuklu
+      ? 'Son yükleme: <b>' + esc(s.tarih) + '</b>' + (s.kisi ? ' · ' + esc(s.kisi) : '') + (s.dosya ? ' · ' + esc(s.dosya) : '') + ' · ' + s.slayt + ' slayt'
+      : 'Şu an eklentideki varsayılan sunum gösteriliyor.';
+    return '<section class="panel"><div class="panel-h"><div><h2>Sunum (/sunum)</h2><p>Yeni sunum dosyasını (.html) buradan yükleyin; /sunum sayfası hemen güncellenir. Görseller ve videolar sunucudaki rego-sunum klasöründen gelir. ' + bilgi + '</p></div>' +
+      '<a class="btn sm ghost" href="' + esc(s.adres) + '" target="_blank" rel="noopener">Sunumu aç</a></div>' +
+      (s.yetki
+        ? '<div class="row" style="gap:10px"><label class="btn sm" for="s-sunum-yukle" style="cursor:pointer"><input id="s-sunum-yukle" type="file" accept=".html,.htm,text/html" hidden>Sunum dosyası yükle</label>' +
+          (s.onceki ? '<button class="btn sm ghost" type="button" data-act="sunum-geri">Önceki sürüme dön</button>' : '') + '</div>'
+        : '<p class="muted">Sunum yüklemek için WordPress yöneticisi olmanız gerekir.</p>') +
+      '</section>';
+  }
   /* Opens a notification's target: a panel page, or a web-form message in WordPress. */
   function bilGit(lk) {
     var m = /^mesaj\/(\d+)$/.exec(lk || '');
@@ -1196,7 +1216,7 @@
       fld('Web', '<input id="s-web" data-bind="web" value="' + esc(S.web) + '">') +
       fld('Adres', '<textarea id="s-adres" data-bind="adres" data-auto rows="2">' + esc(S.adres) + '</textarea>') +
       '</div></section>' +
-      blogBolum() +
+      blogBolum() + sunumBolum() +
       '<section class="panel"><div class="panel-h"><div><h2>Kaşe ve imza</h2><p>Teklif ekranında “PDF’in altına kaşe ve imza ekle” işaretlendiğinde PDF’in en altına basılır. Beyaz kâğıt üzerinde taranmış ya da fotoğrafı çekilmiş JPG/PNG yükleyin; beyaz arka plan otomatik şeffaf yapılır.</p></div></div>' +
       '<div class="kase-ay"><div class="kase-on"><img id="kase-img" src="' + esc(S.kase_url || B.settings.kase_url || '') + '" alt="Kaşe ve imza"></div><div class="stack" style="gap:8px">' +
       '<label class="btn sm" for="s-kase-yukle" style="cursor:pointer"><input id="s-kase-yukle" type="file" accept="image/jpeg,image/png" hidden>Yeni görsel yükle</label>' +
@@ -1810,6 +1830,8 @@
           .catch(function (er) { a.disabled = false; a.textContent = 'Siteye taslak olarak ekle'; fail(er); }); break;
       case 'yeni-proforma': case 'yeni-teklif':
         st.yeniBelge = act === 'yeni-proforma' ? 'proforma' : 'teklif'; st.forms.E = null; go('teklif/yeni'); break;
+      case 'sunum-geri': a.disabled = true;
+        api('sunum/geri-al', 'POST', {}).then(function (j) { st.sunum = j; render(); toast('Önceki sunuma dönüldü'); }).catch(function (er) { a.disabled = false; fail(er); }); break;
       case 'kase-dondur': a.disabled = true; api('kase/dondur', 'POST', {}).then(function (j) { kaseGuncelle(j); }).catch(function (er) { a.disabled = false; fail(er); }); break;
       case 'kase-sil': api('kase', 'DELETE').then(function (j) { kaseGuncelle(j); toast('Varsayılan kaşe kullanılacak'); }).catch(fail); break;
       case 'proje-new': projeModal(); break;
@@ -1984,6 +2006,15 @@
         if (h.teslim) kk2.teslim = h.teslim;
         st.dirty = true; rerenderEditorKeepFocus('k' + ki + '-m');
       }
+      return;
+    }
+    if (el.id === 's-sunum-yukle' && el.files && el.files.length) {
+      var sfd = new FormData(); sfd.append('dosya', el.files[0]);
+      toast('Sunum yükleniyor…');
+      fetch(C.api + 'sunum', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce }, body: sfd })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Sunum yüklenemedi.'); return j; }); })
+        .then(function (j) { st.sunum = j; render(); toast('Sunum güncellendi (' + j.slayt + ' slayt)'); }).catch(fail);
+      el.value = '';
       return;
     }
     if (el.id === 's-kase-yukle' && el.files && el.files.length) {

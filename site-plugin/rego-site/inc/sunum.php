@@ -77,12 +77,17 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 
 /* the deck markup with media urls filled in */
 function rego_sunum_html() {
-	$f = REGO_SITE_DIR . 'sunum/slides.html';
-	if ( ! file_exists( $f ) ) {
-		return '';
+	// Panel → Ayarlar → Sunum ile yüklenen slaytlar (veritabanında) önce gelir; yoksa eklentideki dosya.
+	$html = (string) get_option( 'rego_sunum_slides', '' );
+	if ( '' === $html ) {
+		$f = REGO_SITE_DIR . 'sunum/slides.html';
+		if ( ! file_exists( $f ) ) {
+			return '';
+		}
+		$html = file_get_contents( $f );
 	}
 	list( , $url ) = rego_sunum_media_dir();
-	return str_replace( '{{SM}}', esc_url( untrailingslashit( $url ) ), file_get_contents( $f ) );
+	return str_replace( '{{SM}}', esc_url( untrailingslashit( $url ) ), $html );
 }
 
 function rego_sunum_fonts_href() {

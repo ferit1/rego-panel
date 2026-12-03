@@ -71,6 +71,6 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 
 - Ana sayfada ve /cihazlar sayfasında görünen “Cihaz Satışı · Demo · Eğitim” yazısı kaldırılacak. Bu yazı ayrı “Rego Site” eklentisinde ve Elementor içinde (widget id'leri c3d7650 ve 21a0d02). Henüz yapılmadı.
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
-- /sunum sayfası için otomatik güncelleme şimdilik yok; kullanıcı “indir yükle yaparım” dedi.
+- /sunum: Panel → Ayarlar → Sunum bölümünden .html yüklenir (1.10.6). Slaytlar `rego_sunum_slides` seçeneğinde saklanır, Rego Site (1.9.6) önce ona bakar; eklentideki `sunum/slides.html` yalnızca yedektir. “Önceki sürüme dön” bir önceki yüklemeyi geri getirir.
 
-Son yayınlanan sürüm: **1.10.5** (2026-12-02), Rego Site **1.9.5**
+Son yayınlanan sürüm: **1.10.5** (2026-12-02), Rego Site **1.9.5**. Hazırlanan ama henüz yayınlanmayan: **1.10.6** / Rego Site **1.9.6** (panelden sunum yükleme).
