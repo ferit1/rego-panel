@@ -1,6 +1,6 @@
 {
-  "version": "1.10.5",
-  "package": "https://github.com/ferit1/rego-panel/archive/5643d767702f17a096a17c19bb359959a8765339.zip",
-  "notes": "Ana sayfadaki referans logolarının bir kısmı boş görünüyordu; artık hepsi hemen yükleniyor (Rego Site 1.9.5).",
-  "date": "2026-12-02"
+  "version": "1.10.7",
+  "package": "https://github.com/ferit1/rego-panel/archive/ae97557fa6dfc9c47a650c825e1a7f958538927c.zip",
+  "notes": "Panel → Ayarlar → Sunum: /sunum sayfasının sunumu panelden yüklenir, önceki sürüme dönülebilir. Sunum güncellendi: proje videolarından önce bitmiş iş görünür; ATV ve heykel görselleri düzeltildi (Rego Site 1.9.7).",
+  "date": "2026-12-03"
 }
