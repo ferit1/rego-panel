@@ -1,6 +1,6 @@
 {
-  "version": "1.10.8",
-  "package": "https://github.com/ferit1/rego-panel/archive/39dacae89645d4fa5cd3ec4749824296b71bac63.zip",
-  "notes": "Sunuma yeni özel proje: Eka İnox baca borusu boğum makinesi (Rego Site 1.9.8). Ayrıca Ayarlar → Sunum ile sunum panelden yüklenebilir.",
+  "version": "1.10.9",
+  "package": "https://github.com/ferit1/rego-panel/archive/8e017096122b989ebc90a4fdf4c54e6817dd5a1a.zip",
+  "notes": "Sunum: Gazi Metal logosu referanslardan şimdilik kaldırıldı; Eka İnox boğum makinesi özel projesi eklendi (Rego Site 1.9.9).",
   "date": "2026-12-03"
 }
