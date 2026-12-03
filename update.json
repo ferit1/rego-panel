@@ -1,6 +1,6 @@
 {
-  "version": "1.10.7",
-  "package": "https://github.com/ferit1/rego-panel/archive/ae97557fa6dfc9c47a650c825e1a7f958538927c.zip",
-  "notes": "Panel → Ayarlar → Sunum: /sunum sayfasının sunumu panelden yüklenir, önceki sürüme dönülebilir. Sunum güncellendi: proje videolarından önce bitmiş iş görünür; ATV ve heykel görselleri düzeltildi (Rego Site 1.9.7).",
+  "version": "1.10.8",
+  "package": "https://github.com/ferit1/rego-panel/archive/39dacae89645d4fa5cd3ec4749824296b71bac63.zip",
+  "notes": "Sunuma yeni özel proje: Eka İnox baca borusu boğum makinesi (Rego Site 1.9.8). Ayrıca Ayarlar → Sunum ile sunum panelden yüklenebilir.",
   "date": "2026-12-03"
 }
