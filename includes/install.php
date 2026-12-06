@@ -322,6 +322,28 @@ function rego_panel_activate() {
 	}
 	rego_panel_create_page();
 	rego_panel_migrate_v5();
+	// Instagram üzerinden gelen dodik / spoiler / tampon talepleri — müşteri tablosundan ayrı tutulur.
+	dbDelta( "CREATE TABLE {$p}insta (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		ad varchar(190) NOT NULL DEFAULT '',
+		insta varchar(120) NOT NULL DEFAULT '',
+		tel varchar(60) NOT NULL DEFAULT '',
+		sehir varchar(120) NOT NULL DEFAULT '',
+		arac varchar(190) NOT NULL DEFAULT '',
+		urunler varchar(255) NOT NULL DEFAULT '',
+		urun_diger varchar(190) NOT NULL DEFAULT '',
+		fiyat decimal(14,2) NOT NULL DEFAULT 0,
+		para varchar(8) NOT NULL DEFAULT '₺',
+		durum varchar(20) NOT NULL DEFAULT 'yeni',
+		tarih date NULL,
+		donus_tarihi date NULL,
+		notlar text NULL,
+		created_at datetime NOT NULL,
+		created_by bigint(20) unsigned NOT NULL DEFAULT 0,
+		PRIMARY KEY  (id),
+		KEY durum (durum)
+	) $c;" );
+
 	rego_panel_migrate_v7();
 	rego_panel_migrate_v8();
 	rego_panel_migrate_v9();

@@ -137,12 +137,13 @@
     fatura: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg>',
     saha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     kargo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>',
+    insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>',
     kullanici: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
     ayarlar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>'
   };
   var NAV = [
     ['dash', 'Ana Panel', 'rego_access'], ['musteri', 'Müşteriler', 'rego_access'], ['teklif', 'Teklifler', 'rego_teklif'],
-    ['proje', 'Projeler', 'rego_access'], ['fatura', 'Finans', 'rego_access'], ['saha', 'Saha', 'rego_access'], ['kargo', 'Kargo', 'rego_access'],
+    ['proje', 'Projeler', 'rego_access'], ['fatura', 'Finans', 'rego_access'], ['saha', 'Saha', 'rego_access'], ['kargo', 'Kargo', 'rego_access'], ['insta', 'Off-Road Satış', 'rego_access'],
     ['kullanici', 'Kullanıcılar', 'rego_kullanici'], ['ayarlar', 'Ayarlar', 'rego_ayarlar']
   ];
 
@@ -1175,6 +1176,107 @@
       });
   }
 
+  /* ---------- Off-Road Satış (Instagram) — dodik, spoiler, tampon, iç aksam talepleri. Müşteri listesinden ayrı. ---------- */
+  var INSTA_URUN = [['dodik', 'Dodik'], ['spoiler', 'Spoiler'], ['tampon', 'Tampon'], ['ic', 'İç aksam'], ['diger', 'Diğer']];
+  var INSTA_DURUM = [['yeni', 'Yeni mesaj', 'mute'], ['foto', 'Fotoğraf bekleniyor', 'warn'], ['fiyat', 'Fiyat verildi', 'info'], ['kabul', 'Kabul etti · tasarım', 'ok'],
+    ['donus', 'Dönüş yapılacak', 'warn'], ['uretim', 'Üretimde', 'info'], ['teslim', 'Teslim edildi', 'ok'], ['iptal', 'Vazgeçti', 'bad']];
+  function instaDurumLab(d) { return (INSTA_DURUM.find(function (x) { return x[0] === d; }) || INSTA_DURUM[0])[1]; }
+  function instaUrunler(r) {
+    return String(r.urunler || '').split(',').filter(Boolean).map(function (u) {
+      if (u === 'diger') return r.urun_diger || 'Diğer';
+      return (INSTA_URUN.find(function (x) { return x[0] === u; }) || [0, u])[1];
+    });
+  }
+  function instaKisi(r) { return r.ad || (r.insta ? '@' + r.insta : '') || r.tel || '—'; }
+  function instaTelLink(t) {
+    var d = String(t || '').replace(/\D/g, '');
+    if (!d) return '<span class="muted">—</span>';
+    var wa = d.length === 10 ? '90' + d : d.charAt(0) === '0' ? '9' + d : d;
+    return '<a class="mono" href="tel:' + esc(t) + '">' + esc(t) + '</a> <a class="small" href="https://wa.me/' + wa + '" target="_blank" rel="noopener" title="WhatsApp’tan yaz">WhatsApp</a>';
+  }
+  function instaAcik(r) { return r.durum !== 'teslim' && r.durum !== 'iptal'; }
+
+  VIEWS.insta = function () {
+    var tab = st.tab.insta || 'acik', ur = st.tab.instaU || '';
+    var A = list('insta');
+    var all = A.filter(function (r) {
+      return (!ur || String(r.urunler || '').split(',').indexOf(ur) > -1) &&
+        match([r.ad, r.insta, '@' + r.insta, r.tel, r.sehir, r.arac, r.urun_diger, instaUrunler(r).join(' '), r.notlar].join(' '));
+    });
+    var g = { acik: all.filter(instaAcik), tum: all };
+    INSTA_DURUM.forEach(function (d) { g[d[0]] = all.filter(function (r) { return r.durum === d[0]; }); });
+    var tabs = [['acik', 'Açık']].concat(INSTA_DURUM.map(function (d) { return [d[0], d[1]]; })).concat([['tum', 'Tümü']]);
+    var sayac = function (f) { return A.filter(f).length; };
+    var anlasilan = sumBy(A.filter(function (r) { return ['kabul', 'uretim', 'teslim'].indexOf(r.durum) > -1 && +r.fiyat; }).map(function (r) { return { para: r.para || '₺', v: +r.fiyat }; }));
+    var rows = g[tab].slice();
+    if (tab === 'acik' || tab === 'donus') rows.sort(function (a, b) { return String(a.donus_tarihi || '9').localeCompare(String(b.donus_tarihi || '9')); });
+    return '<div class="head"><div><h1>Off-Road Satış</h1><p class="sub">Instagram’dan gelen dodik, spoiler, tampon ve iç aksam talepleri. Rego müşteri listesinden ayrı tutulur.</p></div>' +
+      '<button class="btn primary" type="button" data-act="insta-new">+ Yeni talep</button></div>' +
+      '<section class="panel"><div class="sums">' +
+      '<div><span class="lab">Açık talep</span><b class="num">' + sayac(instaAcik) + '</b></div>' +
+      '<div><span class="lab">Fotoğraf bekleniyor</span><b class="num">' + sayac(function (r) { return r.durum === 'foto'; }) + '</b></div>' +
+      '<div><span class="lab">Fiyat verildi · yanıt bekleniyor</span><b class="num">' + sayac(function (r) { return r.durum === 'fiyat'; }) + '</b></div>' +
+      '<div><span class="lab">Dönüş yapılacak</span><b class="num">' + sayac(function (r) { return r.durum === 'donus' || r.durum === 'kabul'; }) + '</b></div>' +
+      '<div><span class="lab">Kabul edilen tutar</span><b class="num">' + sumTxt(anlasilan) + '</b></div>' +
+      '</div></section>' +
+      '<div class="tabs" role="tablist">' + tabs.map(function (x) { return '<button class="tab" role="tab" type="button" data-act="tab" data-k="insta" data-v="' + x[0] + '" aria-selected="' + (tab === x[0]) + '">' + x[1] + ' (' + g[x[0]].length + ')</button>'; }).join('') + '</div>' +
+      '<div class="tabs" role="tablist" aria-label="Ürüne göre süz" style="margin-top:-6px">' + [['', 'Tüm ürünler']].concat(INSTA_URUN).map(function (x) { return '<button class="tab" type="button" data-act="tab" data-k="instaU" data-v="' + x[0] + '" aria-selected="' + (ur === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<section class="panel"><div class="tablewrap"><table class="t"><thead><tr><th>Kişi</th><th>Telefon</th><th>Araç</th><th>İstenen</th><th class="r">Verilen fiyat</th><th>Durum</th><th>Dönüş</th><th>Tarih</th></tr></thead><tbody>' +
+      (rows.map(function (r) {
+        var gec = r.donus_tarihi && instaAcik(r) && r.donus_tarihi < today();
+        return '<tr class="click" data-act="insta-edit" data-id="' + r.id + '"><td class="strong">' + esc(r.ad || '—') +
+          (r.insta ? '<div class="small"><a href="https://instagram.com/' + encodeURIComponent(r.insta) + '" target="_blank" rel="noopener" data-stop>@' + esc(r.insta) + '</a></div>' : '') + '</td>' +
+          '<td data-stop>' + instaTelLink(r.tel) + '</td>' +
+          '<td>' + esc(r.arac || '—') + (r.sehir ? '<div class="small muted">' + esc(r.sehir) + '</div>' : '') + '</td>' +
+          '<td>' + (instaUrunler(r).map(function (u) { return chip('mute', u); }).join(' ') || '<span class="muted">—</span>') + '</td>' +
+          '<td class="r num">' + (+r.fiyat ? money(r.fiyat, r.para) : '<span class="muted">—</span>') + '</td>' +
+          '<td data-stop><select class="inp" style="width:auto" data-act-change="insta-durum" data-id="' + r.id + '" aria-label="Durum">' + opt(INSTA_DURUM, r.durum) + '</select></td>' +
+          '<td class="num">' + (r.donus_tarihi ? (gec ? chip('bad', fmtD(r.donus_tarihi)) : fmtD(r.donus_tarihi)) : '<span class="muted">—</span>') + '</td>' +
+          '<td class="num small">' + fmtD(r.tarih) + '</td></tr>';
+      }).join('') || emptyRow(8, A.length ? 'Bu listede talep yok.' : 'Henüz talep yok.', ' Instagram’dan yazan kişiyi “+ Yeni talep” ile ekleyin.')) +
+      '</tbody></table></div></section>';
+  };
+
+  function instaModal(r) {
+    var isNew = !r;
+    r = r || { ad: '', insta: '', tel: '', sehir: '', arac: '', urunler: '', urun_diger: '', fiyat: '', para: '₺', durum: 'yeni', tarih: today(), donus_tarihi: '', notlar: '' };
+    var sec = String(r.urunler || '').split(',');
+    var digerler = list('insta').map(function (x) { return x.urun_diger; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    var araclar = list('insta').map(function (x) { return x.arac; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    modal(isNew ? 'Yeni Instagram talebi' : instaKisi(r),
+      '<datalist id="dl-idiger">' + digerler.map(function (d) { return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
+      '<datalist id="dl-iarac">' + araclar.map(function (d) { return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
+      '<div class="form">' +
+      fld('Ad soyad', '<input id="i-ad" value="' + esc(r.ad) + '" autocomplete="off">') +
+      fld('Instagram kullanıcı adı', '<input id="i-insta" value="' + esc(r.insta ? '@' + r.insta : '') + '" placeholder="@kullaniciadi" autocomplete="off">') +
+      fld('Telefon', '<input id="i-tel" type="tel" value="' + esc(r.tel) + '" placeholder="05xx xxx xx xx">') +
+      fld('Şehir', '<input id="i-sehir" value="' + esc(r.sehir) + '">') +
+      fld('Araç (marka / model / yıl)', '<input id="i-arac" list="dl-iarac" value="' + esc(r.arac) + '" placeholder="Örn. Toyota Hilux 2021">', 'full') +
+      '<div class="full"><span style="font-size:12.5px;font-weight:600;color:var(--muted)">Ne istiyor?</span><div class="row" style="gap:16px;flex-wrap:wrap;margin-top:4px">' +
+      INSTA_URUN.map(function (u) { return '<label class="check" for="i-u-' + u[0] + '"><input id="i-u-' + u[0] + '" type="checkbox" data-urun="' + u[0] + '"' + (sec.indexOf(u[0]) > -1 ? ' checked' : '') + '> ' + u[1] + '</label>'; }).join('') +
+      '</div></div>' +
+      '<div class="full" id="i-diger-w"' + (sec.indexOf('diger') > -1 ? '' : ' hidden') + '>' + fld('Diğer aksesuar', '<input id="i-diger" list="dl-idiger" value="' + esc(r.urun_diger) + '" placeholder="Örn. Basamak, tavan barı, çamurluk">') + '</div>' +
+      fld('Durum', '<select id="i-durum">' + opt(INSTA_DURUM, r.durum) + '</select>') +
+      '<div class="row" style="gap:8px;align-items:flex-end">' + fld('Verilen fiyat', '<input id="i-fiyat" inputmode="decimal" value="' + esc(+r.fiyat ? num(r.fiyat) : '') + '">') +
+      fld('Para', '<select id="i-para" style="width:auto">' + opt(PARA.map(function (p) { return [p, p]; }), r.para || '₺') + '</select>') + '</div>' +
+      fld('İlk yazdığı tarih', '<input id="i-tarih" type="date" value="' + esc(r.tarih || '') + '">') +
+      fld('Dönüş yapılacak tarih', '<input id="i-donus" type="date" value="' + esc(r.donus_tarihi || '') + '">') +
+      fld('Not', '<textarea id="i-not" data-auto rows="3" placeholder="Görüşme notları, istenen renk / malzeme, fotoğraf geldi mi…">' + esc(r.notlar || '') + '</textarea>', 'full') +
+      '</div>',
+      {
+        del: !isNew && can('rego_sil') ? function () { return api('insta/' + r.id, 'DELETE').then(function () { drop('insta', r.id); toast('Talep silindi'); render(); }); } : null,
+        submit: function () {
+          if (!val('i-ad') && !val('i-insta') && !val('i-tel')) { toast('Ad, Instagram kullanıcı adı ya da telefon girin.', true); return false; }
+          var urunler = $$('#mform [data-urun]').filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.urun; });
+          var body = { ad: val('i-ad'), insta: val('i-insta'), tel: val('i-tel'), sehir: val('i-sehir'), arac: val('i-arac'),
+            urunler: urunler.join(','), urun_diger: urunler.indexOf('diger') > -1 ? val('i-diger') : '',
+            fiyat: parseNum(val('i-fiyat')), para: val('i-para'), durum: val('i-durum'), tarih: val('i-tarih'), donus_tarihi: val('i-donus'), notlar: val('i-not') };
+          return api(isNew ? 'insta' : 'insta/' + r.id, isNew ? 'POST' : 'PUT', body).then(function (j) { upsert('insta', j.item); toast(isNew ? 'Talep kaydedildi' : 'Talep güncellendi'); render(); });
+        }
+      });
+    $('#i-u-diger').addEventListener('change', function (e) { $('#i-diger-w').hidden = !e.target.checked; if (e.target.checked) $('#i-diger').focus(); });
+  }
+
   VIEWS.kullanici = function () {
     var opts = [['rego_yonetici', 'Yönetici'], ['rego_satis', 'Satış'], ['rego_saha', 'Saha ekibi'], ['pasif', 'Pasif (giriş yapamaz)']];
     return '<div class="head"><div><h1>Kullanıcılar</h1><p class="sub">Panel kullanıcıları ve yetkileri</p></div><button class="btn primary" type="button" data-act="kullanici-new">+ Kullanıcı ekle</button></div>' +
@@ -1786,6 +1888,8 @@
         }
         break;
       case 'kargo-edit': kargoModal(null, byId('kargo', id)); break;
+      case 'insta-new': instaModal(); break;
+      case 'insta-edit': instaModal(byId('insta', id)); break;
       case 'kargo-teslim': kargoHizliModal(byId('kargo', id), 'teslim'); break;
       case 'kargo-gonder': kargoHizliModal(byId('kargo', id), 'gonder'); break;
       case 'gorsel-sil': st.forms.E.gorseller.splice(i, 1); st.dirty = true; rerenderEditorKeepFocus('e-firma'); break;
@@ -2051,6 +2155,10 @@
     if (el.dataset.actChange === 'hazirlayan') {
       var E = st.forms.E, h = hazirlayanlar().find(function (x) { return x.ad === el.value; });
       if (E && h) { E.gonderen_ad = h.ad; E.gonderen_email = h.email || ''; E.gonderen_tel = h.tel || ''; st.dirty = true; }
+      return;
+    }
+    if (el.dataset.actChange === 'insta-durum') {
+      api('insta/' + el.dataset.id, 'PUT', { durum: el.value }).then(function (r) { upsert('insta', r.item); toast('Durum: ' + instaDurumLab(el.value)); render(); }).catch(function (er) { fail(er); render(); });
       return;
     }
     if (el.dataset.actChange === 'rol') {

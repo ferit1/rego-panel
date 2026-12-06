@@ -222,6 +222,9 @@ function rego_row( $type, $r ) {
 	if ( 'kargo' === $type ) {
 		$r['ucret'] = (float) $r['ucret'];
 	}
+	if ( 'insta' === $type ) {
+		$r['fiyat'] = (float) $r['fiyat'];
+	}
 	if ( 'hareket' === $type ) {
 		$r['tutar']      = (float) $r['tutar'];
 		$r['sonraki_id'] = (int) $r['sonraki_id'];

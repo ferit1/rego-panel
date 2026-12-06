@@ -82,6 +82,17 @@ function rego_resources() {
 			),
 			'required' => array( 'yon' ),
 		),
+		'insta' => array(
+			'read'   => 'rego_access',
+			'write'  => 'rego_access',
+			'order'  => 'id DESC',
+			'fields' => array(
+				'ad' => $text, 'insta' => 'rego_clean_insta', 'tel' => $text, 'sehir' => $text, 'arac' => $text,
+				'urunler' => 'rego_clean_insta_urun', 'urun_diger' => $text, 'fiyat' => 'rego_clean_money', 'para' => 'rego_clean_para',
+				'durum' => 'rego_clean_insta_durum', 'tarih' => $date, 'donus_tarihi' => $date, 'notlar' => $area,
+			),
+			'required' => array(),
+		),
 		'saha' => array(
 			'read'   => 'rego_access',
 			'write'  => 'rego_saha_edit',
@@ -118,6 +129,17 @@ function rego_clean_yon( $v ) {
 }
 function rego_clean_kargo_durum( $v ) {
 	return in_array( $v, array( 'bekliyor', 'yolda', 'teslim' ), true ) ? $v : 'bekliyor';
+}
+function rego_clean_insta_durum( $v ) {
+	return in_array( $v, array( 'yeni', 'foto', 'fiyat', 'kabul', 'donus', 'uretim', 'teslim', 'iptal' ), true ) ? $v : 'yeni';
+}
+function rego_clean_insta_urun( $v ) {
+	$ok = array( 'dodik', 'spoiler', 'tampon', 'ic', 'diger' );
+	$v  = is_array( $v ) ? $v : explode( ',', (string) $v );
+	return implode( ',', array_values( array_intersect( $ok, array_map( 'trim', $v ) ) ) );
+}
+function rego_clean_insta( $v ) {
+	return ltrim( preg_replace( '/\s+/', '', rego_text( $v ) ), '@' );
 }
 function rego_clean_tur( $v ) {
 	return 'gelir' === $v ? 'gelir' : 'gider';
@@ -490,7 +512,7 @@ function rego_api_save( $type, $id, WP_REST_Request $req ) {
 			}
 		}
 		$row['created_at'] = rego_now();
-		if ( in_array( $type, array( 'musteri', 'hareket', 'kargo' ), true ) ) {
+		if ( in_array( $type, array( 'musteri', 'hareket', 'kargo', 'insta' ), true ) ) {
 			$row['created_by'] = get_current_user_id();
 		}
 		if ( 'hareket' === $type && 'odendi' === ( $row['durum'] ?? 'odendi' ) && empty( $row['odeme_tarihi'] ) ) {
