@@ -24,3 +24,10 @@ html.rg-fm-acik{overflow:hidden}
 :root body .rg-fm h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400}
 :root body .rg-fm input,:root body .rg-fm select,:root body .rg-fm textarea{background:#1c1d1d;border:1px solid rgba(255,255,255,.06)}
 :root body .rg-fm input:focus,:root body .rg-fm select:focus,:root body .rg-fm textarea:focus{border-color:var(--green)}
+
+/* language switch (TR / EN) at the right end of the menu bar */
+:root body .rg-lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:8px;background:rgba(255,255,255,.07);flex:none}
+:root body .rg-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62);transition:color .2s,background .2s}
+:root body .rg-lang a:hover{color:#fff}
+:root body .rg-lang a[aria-current="true"]{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:900px){:root body .nv .rg-lang{margin-left:auto}:root body .nv .rg-lang + .burger{margin-left:4px}}

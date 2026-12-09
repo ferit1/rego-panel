@@ -29,7 +29,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_localize_script( 'rego-site', 'REGO', array(
 		'ajax' => admin_url( 'admin-ajax.php' ),
 		'home' => wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?: '/',
-		'kvkk' => rego_kvkk_url(),
+		'kvkk' => ( function_exists( 'rego_is_en' ) && rego_is_en() ) ? home_url( '/en/privacy-notice/' ) : rego_kvkk_url(),
 		'rc'   => ( rego_rc_keys() ? rego_rc_keys()[0] : '' ),
 	) );
 }, 20 );
@@ -85,7 +85,7 @@ function rego_render_header() {
 		return;
 	}
 	do_action( 'rego_header_done' );
-	echo '<a class="sr-only" href="#icerik">İçeriğe geç</a>';
+	echo '<a class="sr-only" href="#icerik">' . ( function_exists( 'rego_is_en' ) && rego_is_en() ? 'Skip to content' : 'İçeriğe geç' ) . '</a>';
 	rego_render_template( rego_header_id() );
 	echo '<main id="icerik">';
 }

@@ -5,6 +5,21 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ARW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
   var CFG=window.REGO||{};
+  /* English pages (/en/…): the page itself is translated on the server; the texts written here by script follow the language too */
+  var EN=/^en/i.test(D.documentElement.lang||'');
+  var TX={'Detayları gör':'See details','Menüyü kapat':'Close menu','Menüyü aç':'Open menu','Videoları oynat':'Play videos','Videoları durdur':'Pause videos','Görsel':'Image','Kapat':'Close','Önceki görsel':'Previous image','Sonraki görsel':'Next image',
+    'Jant':'Wheel rim','Krank mili':'Crankshaft','Düz dişli':'Spur gear','Kompresör çarkı':'Compressor wheel','Kaynak boyunlu flanş':'Weld neck flange','Motor bloğu':'Engine block','Fan pervanesi':'Fan propeller','Vana gövdesi':'Valve body','Redüktör gövdesi':'Gearbox housing','Salyangoz pompa gövdesi':'Volute pump casing','Biyel kolu':'Connecting rod','Konik dişli':'Bevel gear',
+    '3D Tarama':'3D Scanning','Tersine Mühendislik':'Reverse Engineering','Kalite Kontrol':'Quality Control','Eğitim & Danışmanlık':'Training & Consulting','Fiyat Teklifi':'Price Quote','Cihaz Satışı':'Scanner Sales','Cihaz Demosu':'Scanner Demo','Diğer':'Other','Firma':'Company',
+    'Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretleyin.':'Please tick the Privacy Notice (KVKK) box to continue.','Ad soyad ve geçerli bir e-posta adresi girin.':'Please enter your full name and a valid e-mail address.',
+    'Lütfen “Ben robot değilim” kutusunu işaretleyin.':'Please tick the “I\'m not a robot” box.','Form şu anda gönderilemiyor, lütfen bizi telefonla arayın.':'The form cannot be sent right now, please call us.','Gönderiliyor…':'Sending…',
+    'Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.':'Thank you, we have received your message. We will get back to you as soon as possible.','Mesaj gönderilemedi. Lütfen tekrar deneyin ya da bizi arayın.':'The message could not be sent. Please try again or call us.',
+    'Mesaj gönderilemedi. Lütfen bizi arayın: 0850 242 42 63':'The message could not be sent. Please call us: +90 850 242 42 63','Teşekkürler.':'Thank you.',
+    'Çok fazla deneme yaptınız. Lütfen birkaç dakika sonra tekrar deneyin ya da bizi arayın.':'Too many attempts. Please try again in a few minutes or call us.',
+    'Doğrulama şu anda yapılamadı. Lütfen tekrar deneyin ya da bizi arayın: 0850 242 42 63':'Verification could not be completed right now. Please try again or call us: +90 850 242 42 63',
+    'Doğrulama başarısız oldu. “Ben robot değilim” kutusunu yeniden işaretleyip tekrar gönderin.':'Verification failed. Please tick the “I\'m not a robot” box again and resend.'};
+  function L(t){return EN&&TX[t]||t}
+  /* English form labels are sent with their Turkish names, so the panel and e-mails stay the same */
+  var LBL={'Full name':'Ad soyad','Phone':'Telefon','E-mail':'E-posta','Company':'Firma','Service':'Hizmet','Your project':'Projeniz','Message':'Mesaj'};
   var MOB=window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
   function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
   function $(s,r){return (r||D).querySelector(s)}
@@ -19,7 +34,7 @@
     });
     // arrow boxes
     $$('.arrow-link').forEach(function(a){var host=a.classList.contains('elementor-widget')?a.querySelector('.elementor-button'):a;if(!host||host.querySelector('.ar'))return;var s=D.createElement('span');s.className='ar';s.innerHTML=ARW+ARW;host.appendChild(s)});
-    $$('a.card .cb').forEach(function(cb){if(cb.querySelector('.card-go'))return;var s=D.createElement('span');s.className='card-go';s.innerHTML='Detayları gör <span class="ar">'+ARW+ARW+'</span>';cb.appendChild(s)});
+    $$('a.card .cb').forEach(function(cb){if(cb.querySelector('.card-go'))return;var s=D.createElement('span');s.className='card-go';s.innerHTML=L('Detayları gör')+' <span class="ar">'+ARW+ARW+'</span>';cb.appendChild(s)});
     $$('.has-arrow .elementor-button').forEach(function(a){if(a.querySelector('svg'))return;a.insertAdjacentHTML('beforeend',ARW)});
   }
 
@@ -60,14 +75,14 @@
       if(hov){ddb.addEventListener('mouseenter',ac(0));ddb.addEventListener('mouseleave',kapat);var mg=nav.querySelector('.nv-mega');if(mg){mg.addEventListener('mouseenter',ac(null));mg.addEventListener('mouseleave',kapat)}}
     }
     // "Cihazlar" in the top bar: hovering opens the same menu on the scanner tab (clicking still goes to /cihazlar/).
-    if(hov){[].forEach.call(nav.querySelectorAll('.nv-lnk'),function(a){if(!/\/cihazlar\/?$/.test(a.getAttribute('href')||'')||a.classList.contains('nv-dd'))return;a.setAttribute('aria-haspopup','true');a.addEventListener('mouseenter',ac(1));a.addEventListener('mouseleave',kapat)})}
+    if(hov){[].forEach.call(nav.querySelectorAll('.nv-lnk'),function(a){if(!/\/(cihazlar|3d-scanners)\/?$/.test(a.getAttribute('href')||'')||a.classList.contains('nv-dd'))return;a.setAttribute('aria-haspopup','true');a.addEventListener('mouseenter',ac(1));a.addEventListener('mouseleave',kapat)})}
     D.addEventListener('click',function(e){if(!nav.contains(e.target))mega(false)});
     D.addEventListener('keydown',function(e){if(e.key==='Escape')mega(false)});
-    if(bg)bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
+    if(bg)bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',L(o?'Menüyü kapat':'Menüyü aç'))});
     nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');if(bg)bg.setAttribute('aria-expanded',false);mega(false)})});
     // active item from the current URL
     var path=location.pathname.replace(/\/+$/,'/')||'/';
-    var SV=['/3d-tarama/','/tersine-muhendislik/','/kalite-kontrol/','/egitim-danismanlik/'];
+    var SV=['/3d-tarama/','/tersine-muhendislik/','/kalite-kontrol/','/egitim-danismanlik/','/3d-scanning/','/reverse-engineering/','/quality-control/','/training-consulting/'];
     function rel(h){try{var u=new URL(h,location.href);return u.origin===location.origin?u.pathname.replace(/\/+$/,'/'):null}catch(e){return null}}
     var home=(CFG.home||'/').replace(/\/+$/,'/');
     function under(p,base){return p.indexOf(base)===0}
@@ -75,10 +90,10 @@
     nav.querySelectorAll('.nv-lnk').forEach(function(a){
       var on=false;
       if(a.classList.contains('nv-dd'))on=SV.some(function(s){return path===home.replace(/\/$/,'')+s||path.slice(-s.length)===s});
-      else{var p=rel(a.getAttribute('href'));if(p&&p!==home&&p.indexOf('#')<0){on=under(path,p)||(isPost&&/\/blog\/$/.test(p))}}
+      else{var p=rel(a.getAttribute('href'));if(p&&p!==home&&p!=='/en/'&&p.indexOf('#')<0){on=under(path,p)||(isPost&&/\/blog\/$/.test(p))}}
       a.classList.toggle('is-active',on);
     });
-    nav.querySelectorAll('.nv-mob a').forEach(function(a){var p=rel(a.getAttribute('href'));a.classList.toggle('is-active',!!p&&p===path&&p!==home)});
+    nav.querySelectorAll('.nv-mob a').forEach(function(a){var p=rel(a.getAttribute('href'));a.classList.toggle('is-active',!!p&&p===path&&p!==home&&p!=='/en/')});
   }
 
   /* ---------- hero: rotating service name ---------- */
@@ -192,7 +207,7 @@
     data.forEach(function(d,k){d.tg=newTarget(k)});
     var cur=0,nxt=0,mt=1,MD=1600,HOLD=5200,t0=performance.now(),last=t0;
     function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-    function setLbl(k){if(lbl)lbl.textContent=data[k].name;[].forEach.call(dots,function(d,j){d.classList.toggle('on',j===k)})}
+    function setLbl(k){if(lbl)lbl.textContent=L(data[k].name);[].forEach.call(dots,function(d,j){d.classList.toggle('on',j===k)})}
     setLbl(0);
     cv.goPart=function(k){cur=nxt=k;mt=1;t0=performance.now();data[k].tg=newTarget(k)};
     function size(){var b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
@@ -209,7 +224,7 @@
     (function frame(now){requestAnimationFrame(frame);if(MOB&&now-last<30)return;var dt=now-last;last=now;if(!vis||reduce)return;a+=.0035*(dt/16.7);
       if(mt<1){mt+=dt/MD;if(mt>=1){mt=1;cur=nxt;t0=now;data[cur].tg=newTarget(cur)}}
       else if(now-t0>HOLD){nxt=(cur+1)%data.length;mt=0;setLbl(nxt)}
-      if(ptsEl){var f=mt<1?0:Math.min(1,(now-t0)/(HOLD*.85));var g=1-Math.pow(1-f,2);ptsEl.textContent=Math.round(data[cur].tg*g).toLocaleString('tr-TR');pctEl.textContent='%'+Math.round(g*100);barEl.style.width=(g*100)+'%'}
+      if(ptsEl){var f=mt<1?0:Math.min(1,(now-t0)/(HOLD*.85));var g=1-Math.pow(1-f,2);ptsEl.textContent=Math.round(data[cur].tg*g).toLocaleString(EN?'en-US':'tr-TR');pctEl.textContent=EN?Math.round(g*100)+'%':'%'+Math.round(g*100);barEl.style.width=(g*100)+'%'}
       draw()})(performance.now());
     [].forEach.call(dots,function(d,j){d.addEventListener('click',function(){if(j===cur&&mt>=1)return;nxt=j;mt=0;setLbl(j)})});
   });
@@ -225,8 +240,8 @@
     $$('video',mos).forEach(function(v){v.muted=true;vs.push(v);io.observe(v)});
     var PAUSE='<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>',PLAYI='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2v12l10-6z"/></svg>';
     if(!hp)return;
-    if(!running){hp.innerHTML=PLAYI;hp.setAttribute('aria-label','Videoları oynat')}
-    hp.addEventListener('click',function(){running=!running;vs.forEach(function(v){if(running&&vis.get(v))play(v);else v.pause()});hp.innerHTML=running?PAUSE:PLAYI;hp.setAttribute('aria-label',running?'Videoları durdur':'Videoları oynat')});
+    if(!running){hp.innerHTML=PLAYI;hp.setAttribute('aria-label',L('Videoları oynat'))}
+    hp.addEventListener('click',function(){running=!running;vs.forEach(function(v){if(running&&vis.get(v))play(v);else v.pause()});hp.innerHTML=running?PAUSE:PLAYI;hp.setAttribute('aria-label',L(running?'Videoları durdur':'Videoları oynat'))});
   })();
 
   /* ---------- image slider ---------- */
@@ -268,8 +283,8 @@
 
   /* ---------- lightbox ---------- */
   var gal=[],gi=0;
-  var lb=D.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Görsel');
-  lb.innerHTML='<img alt=""><p></p><button class="arr x" type="button" aria-label="Kapat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button><button class="arr prev lp" type="button" aria-label="Önceki görsel">'+ARW+ARW+'</button><button class="arr ln" type="button" aria-label="Sonraki görsel">'+ARW+ARW+'</button>';
+  var lb=D.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label',L('Görsel'));
+  lb.innerHTML='<img alt=""><p></p><button class="arr x" type="button" aria-label="'+L('Kapat')+'"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button><button class="arr prev lp" type="button" aria-label="'+L('Önceki görsel')+'">'+ARW+ARW+'</button><button class="arr ln" type="button" aria-label="'+L('Sonraki görsel')+'">'+ARW+ARW+'</button>';
   body.appendChild(lb);
   function showLb(){var g=gal[gi],im=lb.querySelector('img');im.style.background=g[2]||'transparent';im.style.padding=g[2]?'24px':'0';im.src=g[0];im.alt=g[1];lb.querySelector('p').textContent=g[1]+'  ·  '+(gi+1)+' / '+gal.length}
   function openLb(list,n){if(EDIT)return;gal=list;gi=n||0;showLb();lb.hidden=false;lb.querySelector('.x').focus()}
@@ -310,57 +325,57 @@
     var sel=f.querySelector('select'),msg=f.querySelector('textarea');if(!sel)return;
     var v='';
     if(talep)v=talep==='demo'?'Cihaz Demosu':'Cihaz Satışı';
-    else if(/\/cihazlar\//.test(yol))v='Cihaz Satışı';
-    else if(/tersine/.test(yol))v='Tersine Mühendislik';
-    else if(/kalite/.test(yol))v='Kalite Kontrol';
-    else if(/egitim|danisman/.test(yol))v='Eğitim & Danışmanlık';
-    else if(/3d-tarama|tarama/.test(yol))v='3D Tarama';
+    else if(/\/(cihazlar|3d-scanners)\//.test(yol))v='Cihaz Satışı';
+    else if(/tersine|reverse/.test(yol))v='Tersine Mühendislik';
+    else if(/kalite|quality/.test(yol))v='Kalite Kontrol';
+    else if(/egitim|danisman|training/.test(yol))v='Eğitim & Danışmanlık';
+    else if(/3d-tarama|tarama|scanning/.test(yol))v='3D Tarama';
     if(v)sel.value=v;
-    if(talep&&msg&&!msg.value)msg.value=(cihaz?cihaz+' için ':'Tarama cihazları için ')+(talep==='demo'?'demo talep ediyorum.':'fiyat teklifi almak istiyorum.');
+    if(talep&&msg&&!msg.value)msg.value=EN?(talep==='demo'?'I would like to request a demo':'I would like a price quote')+' for '+(cihaz||'your 3D scanners')+'.':(cihaz?cihaz+' için ':'Tarama cihazları için ')+(talep==='demo'?'demo talep ediyorum.':'fiyat teklifi almak istiyorum.');
   }
   function rgForm(f){
       if(f._rgf)return;f._rgf=1;
       var note=f.querySelector('.note,#note,#cnote,#mnote')||f.parentNode.querySelector('#note,#cnote');
       var sel=f.querySelector('select'),msg=f.querySelector('textarea');
-      if(sel){var cur=sel.value==='Cihaz Satışı · Fiyat Teklifi'?'Cihaz Satışı':sel.value;sel.innerHTML=HIZMET.map(function(h){return '<option>'+h.replace(/&/g,'&amp;')+'</option>'}).join('');sel.value=HIZMET.indexOf(cur)>-1?cur:HIZMET[0]}
+      if(sel){var cur=sel.value==='Cihaz Satışı · Fiyat Teklifi'?'Cihaz Satışı':sel.value;sel.innerHTML=HIZMET.map(function(h){var e=function(x){return x.replace(/&/g,'&amp;').replace(/"/g,'&quot;')};return '<option value="'+e(h)+'">'+e(L(h))+'</option>'}).join('');sel.value=HIZMET.indexOf(cur)>-1?cur:HIZMET[0]}
       // "Firma" field right after the name (forms saved before it existed get it here too)
-      if(![].some.call(f.querySelectorAll('label'),function(l){return /^firma/i.test(l.textContent.trim())})){
+      if(![].some.call(f.querySelectorAll('label'),function(l){return /^(firma|company)/i.test(l.textContent.trim())})){
         var adI=f.querySelector('input[autocomplete="name"]'),adF=adI&&adI.closest('.field');
-        if(adF){var fid=(adI.id||'x').replace(/-?ad$/,'')+'-firma';adF.insertAdjacentHTML('afterend','<div class="field"><label for="'+fid+'">Firma</label><input autocomplete="organization" id="'+fid+'"></div>')}
+        if(adF){var fid=(adI.id||'x').replace(/-?ad$/,'')+'-firma';adF.insertAdjacentHTML('afterend','<div class="field"><label for="'+fid+'">'+L('Firma')+'</label><input autocomplete="organization" id="'+fid+'"></div>')}
         if(sel){var hf=sel.closest('.field');if(hf)hf.classList.add('full')}
       }
       if(!f.querySelector('input[name="rg_web"]'))f.insertAdjacentHTML('beforeend','<input type="text" name="rg_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
       /* KVKK consent + Google reCAPTCHA ("Ben robot değilim"), placed above the send button */
       var sub=f.querySelector('button[type=submit],button.btn'),slot=sub?(sub.closest('.field')||sub):null,rc=null;
       if(slot&&!f.querySelector('.rg-kvkk')){
-        slot.insertAdjacentHTML('beforebegin','<div class="field full rg-kvkk"><label class="rg-check"><input type="checkbox" name="rg_kvkk" value="1" required><span><a href="'+(CFG.kvkk||'#')+'" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; bilgilerimin talebime dönüş yapılması amacıyla işlenmesini kabul ediyorum.</span></label></div>'+(CFG.rc?'<div class="field full rg-verify"><div class="rg-rc"></div></div>':''));
+        slot.insertAdjacentHTML('beforebegin','<div class="field full rg-kvkk"><label class="rg-check"><input type="checkbox" name="rg_kvkk" value="1" required><span>'+(EN?'I have read the <a href="'+(CFG.kvkk||'#')+'" target="_blank" rel="noopener">Privacy Notice (KVKK)</a> and agree to my details being processed to respond to my request.':'<a href="'+(CFG.kvkk||'#')+'" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; bilgilerimin talebime dönüş yapılması amacıyla işlenmesini kabul ediyorum.')+'</span></label></div>'+(CFG.rc?'<div class="field full rg-verify"><div class="rg-rc"></div></div>':''));
       }
       function newQ(){if(rc!==null&&W.grecaptcha)W.grecaptcha.reset(rc)}
       function initV(){
         if(f._rgv||!CFG.rc)return;f._rgv=1;var box=f.querySelector('.rg-rc');if(!box)return;
         var go=function(){rc=W.grecaptcha.render(box,{sitekey:CFG.rc,theme:'light'})};
-        if(W.grecaptcha&&W.grecaptcha.render)go();else{W._rgrc=(W._rgrc||[]).concat(go);if(!D.getElementById('rg-rc-js')){W.rgRcReady=function(){(W._rgrc||[]).forEach(function(g){g()});W._rgrc=[]};var sc=D.createElement('script');sc.id='rg-rc-js';sc.src='https://www.google.com/recaptcha/api.js?onload=rgRcReady&render=explicit&hl=tr';sc.async=true;D.head.appendChild(sc)}}
+        if(W.grecaptcha&&W.grecaptcha.render)go();else{W._rgrc=(W._rgrc||[]).concat(go);if(!D.getElementById('rg-rc-js')){W.rgRcReady=function(){(W._rgrc||[]).forEach(function(g){g()});W._rgrc=[]};var sc=D.createElement('script');sc.id='rg-rc-js';sc.src='https://www.google.com/recaptcha/api.js?onload=rgRcReady&render=explicit&hl='+(EN?'en':'tr');sc.async=true;D.head.appendChild(sc)}}
       }
       if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){initV();io.disconnect()}},{rootMargin:'400px'});io.observe(f)}else initV();
       f.addEventListener('focusin',initV);
       f.addEventListener('submit',function(e){
         e.preventDefault();
         initV();
-        if(!f.checkValidity()){var bad=f.querySelector(':invalid');if(note)note.textContent=bad&&bad.name==='rg_kvkk'?'Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretleyin.':'Ad soyad ve geçerli bir e-posta adresi girin.';return}
+        if(!f.checkValidity()){var bad=f.querySelector(':invalid');if(note)note.textContent=L(bad&&bad.name==='rg_kvkk'?'Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretleyin.':'Ad soyad ve geçerli bir e-posta adresi girin.');return}
         var rcv=(rc!==null&&W.grecaptcha)?W.grecaptcha.getResponse(rc):'';
-        if(CFG.rc&&!rcv){if(note)note.textContent='Lütfen “Ben robot değilim” kutusunu işaretleyin.';return}
-        if(!CFG.ajax){if(note)note.textContent='Form şu anda gönderilemiyor, lütfen bizi telefonla arayın.';return}
+        if(CFG.rc&&!rcv){if(note)note.textContent=L('Lütfen “Ben robot değilim” kutusunu işaretleyin.');return}
+        if(!CFG.ajax){if(note)note.textContent=L('Form şu anda gönderilemiyor, lütfen bizi telefonla arayın.');return}
         var fd=new FormData();fd.append('action','rego_form');
-        $$('input,select,textarea',f).forEach(function(el){if(el.name&&el.name.indexOf('rg_')===0&&el.name!=='rg_web')return;if(!el.id&&el.name!=='rg_web')return;var lab=f.querySelector('label[for="'+el.id+'"]');fd.append(el.name==='rg_web'?'rg_web':'f['+(lab?lab.textContent.trim():el.id)+']',el.value)});
-        fd.append('page',location.href);
+        $$('input,select,textarea',f).forEach(function(el){if(el.name&&el.name.indexOf('rg_')===0&&el.name!=='rg_web')return;if(!el.id&&el.name!=='rg_web')return;var lab=f.querySelector('label[for="'+el.id+'"]');var lt=lab?lab.textContent.trim():el.id;fd.append(el.name==='rg_web'?'rg_web':'f['+(LBL[lt]||lt)+']',el.value)});
+        fd.append('page',location.href);if(EN)fd.append('lang','en');
         var kv=f.querySelector('input[name="rg_kvkk"]');if(kv&&kv.checked)fd.append('rg_kvkk','1');
         if(rcv)fd.append('rg_rc',rcv);
-        var btn=f.querySelector('button[type=submit],button.btn');if(btn)btn.disabled=true;if(note)note.textContent='Gönderiliyor…';
+        var btn=f.querySelector('button[type=submit],button.btn');if(btn)btn.disabled=true;if(note)note.textContent=L('Gönderiliyor…');
         var url=CFG.ajax;try{url=new URL(CFG.ajax,location.href).pathname}catch(_){}
         fetch(url,{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.text().then(function(t){var m=t.match(/\{[\s\S]*\}\s*$/);try{return JSON.parse(m?m[0]:t)}catch(e){throw new Error('HTTP '+r.status+' '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120))}})}).then(function(j){
-          if(j&&j.success){if(note)note.textContent=j.data&&j.data.msg?j.data.msg:'Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.';f.reset();newQ()}
-          else{if(note)note.textContent=(j&&j.data&&j.data.msg)||'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da bizi arayın.';newQ()}
-        }).catch(function(e){if(note)note.textContent='Mesaj gönderilemedi. Lütfen bizi arayın: 0850 242 42 63'+(e&&e.message?' ('+e.message+')':'')}).then(function(){if(btn)btn.disabled=false});
+          if(j&&j.success){if(note)note.textContent=L(j.data&&j.data.msg?j.data.msg:'Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.');f.reset();newQ()}
+          else{if(note)note.textContent=L((j&&j.data&&j.data.msg)||'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da bizi arayın.');newQ()}
+        }).catch(function(e){if(note)note.textContent=L('Mesaj gönderilemedi. Lütfen bizi arayın: 0850 242 42 63')+(e&&e.message?' ('+e.message+')':'')}).then(function(){if(btn)btn.disabled=false});
       });
   }
   (function(){
@@ -376,14 +391,16 @@
     var md=null,son=null;
     function kur(){
       md=D.createElement('div');md.className='rg-fm';md.hidden=true;md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');md.setAttribute('aria-labelledby','rg-fm-h');
-      md.innerHTML='<div class="rg-fm-bg" data-kapat></div><div class="rg-fm-box"><button type="button" class="rg-fm-x" data-kapat aria-label="Kapat">×</button>'+
-        '<p class="rg-fm-ust">Teklif formu</p><h2 id="rg-fm-h">İhtiyacınızı konuşalım, size en <em>doğru</em> çözümü birlikte bulalım.</h2>'+
-        '<form id="mform" novalidate><div class="field"><label for="m-ad">Ad soyad</label><input autocomplete="name" id="m-ad" required></div>'+
-        '<div class="field"><label for="m-tel">Telefon</label><input autocomplete="tel" id="m-tel" inputmode="tel" type="tel"></div>'+
-        '<div class="field"><label for="m-mail">E-posta</label><input autocomplete="email" id="m-mail" required type="email"></div>'+
-        '<div class="field"><label for="m-hizmet">Hizmet</label><select id="m-hizmet"></select></div>'+
-        '<div class="field full"><label for="m-msg">Projeniz</label><textarea id="m-msg" placeholder="Parçanın boyutu, malzemesi ve ne yapılmasını istediğiniz"></textarea></div>'+
-        '<div class="field full"><button class="btn" type="submit">Gönder</button></div><p class="note" id="mnote" role="status"></p></form></div>';
+      var T2=EN?['Close','Quote form','Let\'s talk about what you need and find the <em>right</em> solution together.','Full name','Phone','E-mail','Service','Your project','The size and material of the part, and what you would like done','Send']
+        :['Kapat','Teklif formu','İhtiyacınızı konuşalım, size en <em>doğru</em> çözümü birlikte bulalım.','Ad soyad','Telefon','E-posta','Hizmet','Projeniz','Parçanın boyutu, malzemesi ve ne yapılmasını istediğiniz','Gönder'];
+      md.innerHTML='<div class="rg-fm-bg" data-kapat></div><div class="rg-fm-box"><button type="button" class="rg-fm-x" data-kapat aria-label="'+T2[0]+'">×</button>'+
+        '<p class="rg-fm-ust">'+T2[1]+'</p><h2 id="rg-fm-h">'+T2[2]+'</h2>'+
+        '<form id="mform" novalidate><div class="field"><label for="m-ad">'+T2[3]+'</label><input autocomplete="name" id="m-ad" required></div>'+
+        '<div class="field"><label for="m-tel">'+T2[4]+'</label><input autocomplete="tel" id="m-tel" inputmode="tel" type="tel"></div>'+
+        '<div class="field"><label for="m-mail">'+T2[5]+'</label><input autocomplete="email" id="m-mail" required type="email"></div>'+
+        '<div class="field"><label for="m-hizmet">'+T2[6]+'</label><select id="m-hizmet"></select></div>'+
+        '<div class="field full"><label for="m-msg">'+T2[7]+'</label><textarea id="m-msg" placeholder="'+T2[8]+'"></textarea></div>'+
+        '<div class="field full"><button class="btn" type="submit">'+T2[9]+'</button></div><p class="note" id="mnote" role="status"></p></form></div>';
       D.body.appendChild(md);
       rgForm(md.querySelector('form'));
       md.addEventListener('click',function(e){if(e.target.closest('[data-kapat]'))kapat()});
@@ -396,7 +413,7 @@
       if(!md)kur();
       var nv=D.getElementById('nav');if(nv){nv.classList.remove('open','mega-open')}
       son=D.activeElement;var f=md.querySelector('form'),n=md.querySelector('#mnote');
-      if(n&&/Teşekkürler/.test(n.textContent))n.textContent='';
+      if(n&&/Teşekkürler|Thank you/.test(n.textContent))n.textContent='';
       rgOnSecim(f,talep,cihaz,location.pathname);
       md.hidden=false;D.documentElement.classList.add('rg-fm-acik');
       setTimeout(function(){md.classList.add('on');var i=md.querySelector('#m-ad');if(i)i.focus({preventScroll:true})},10);
@@ -406,10 +423,10 @@
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var a=e.target.closest&&e.target.closest('a[href]');if(!a||(md&&md.contains(a)))return;
       var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(_){return}
-      if(u.origin!==location.origin||!/\/iletisim\/?$/.test(u.pathname))return;
-      var talep=u.searchParams.get('talep'),txt=(a.textContent||'').toLocaleLowerCase('tr');
+      if(u.origin!==location.origin||!/\/(iletisim|en\/contact)\/?$/.test(u.pathname))return;
+      var talep=u.searchParams.get('talep'),txt=(a.textContent||'').toLocaleLowerCase(EN?'en':'tr');
       // Quote / demo links only; the plain "İletişim" menu link still opens the contact page.
-      if(!talep&&!a.classList.contains('nv-btn')&&!/teklif|demo|fiyat|başvur|form|görüş/.test(txt))return;
+      if(!talep&&!a.classList.contains('nv-btn')&&!/teklif|demo|fiyat|başvur|form|görüş|quote|price|apply/.test(txt))return;
       e.preventDefault();e.stopPropagation();ac(talep,u.searchParams.get('cihaz'));
     },true);
     W.rgTeklifFormu=ac;

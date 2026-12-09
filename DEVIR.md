@@ -67,10 +67,12 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Sitede değişiklik yapmak için: `site-plugin/rego-site` içinde düzenleyin, `rego-site.php` içindeki `Version` ve `REGO_SITE_VER` değerini artırın, ardından Rego Panel'i her zamanki gibi yeni sürüm olarak yayınlayın.
 - Sayfalar Elementor verisi olarak `data/pages.json` içinde; mevcut sitedeki sayfalar `rego_apply_patches()` (inc/advisor.php) ve `rego-site.php` içindeki sürüm geçişleriyle güncellenir.
 
+- **İngilizce site:** Türkçe varsayılan; İngilizce sayfalar `/en/` altında (ör. `/en/3d-scanning/`). Aynı WordPress sayfaları kullanılır, çıktı `data/en.json` sözlüğüyle çevrilir (`inc/i18n.php`). Menünün sağ ucunda TR / EN seçici var. Elementor'da bir yazı değişirse İngilizcesi `data/en.json`'a eklenene kadar o yazı Türkçe kalır. Blog yazıları çevrilmez.
+
 ## Yarım kalan ya da sonraya bırakılan işler
 
 - Ana sayfada ve /cihazlar sayfasında görünen “Cihaz Satışı · Demo · Eğitim” yazısı kaldırılacak. Bu yazı ayrı “Rego Site” eklentisinde ve Elementor içinde (widget id'leri c3d7650 ve 21a0d02). Henüz yapılmadı.
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum: Panel → Ayarlar → Sunum bölümünden .html yüklenir (1.10.6). Slaytlar `rego_sunum_slides` seçeneğinde saklanır, Rego Site (1.9.6) önce ona bakar; eklentideki `sunum/slides.html` yalnızca yedektir. “Önceki sürüme dön” bir önceki yüklemeyi geri getirir.
 
-Son yayınlanan sürüm: **1.10.5** (2026-12-02), Rego Site **1.9.5**. Yayınlanan: **1.10.10** (2026-12-03), Rego Site **1.9.10** (panelden sunum yükleme; Eka İnox boğum makinesi özel projesi, medyası `site-plugin/rego-site/sunum/media/` altında).
+Son yayınlanan sürüm: **1.10.12** (2026-12-09), Rego Site **1.9.11**

@@ -72,6 +72,14 @@ function rego_seo_current() {
 		$o['d']   = $t->description ? $t->description : $t->name . ' üzerine Rego Technology blog yazıları.';
 		$o['url'] = get_category_link( $t );
 	}
+	if ( function_exists( 'rego_is_en' ) && rego_is_en() && ( is_front_page() || is_singular( 'page' ) ) ) {
+		$id  = get_queried_object_id();
+		$en  = rego_en_seo( $id );
+		$o['t']   = ! empty( $en['t'] ) ? $en['t'] : $o['t'];
+		$o['d']   = ! empty( $en['d'] ) ? $en['d'] : $o['d'];
+		$o['url'] = rego_en_url_for( $id ) ?: $o['url'];
+		$o['ld']  = array(); // the structured data is written in Turkish
+	}
 	return $o;
 }
 
@@ -109,7 +117,7 @@ add_action( 'wp_head', function () {
 		echo '<link rel="canonical" href="' . esc_url( $o['url'] ) . "\">\n";
 	}
 	$t = $o['t'] ? $o['t'] : wp_get_document_title();
-	echo '<meta property="og:locale" content="tr_TR">' . "\n";
+	echo '<meta property="og:locale" content="' . ( function_exists( 'rego_is_en' ) && rego_is_en() ? 'en_US' : 'tr_TR' ) . '">' . "\n";
 	echo '<meta property="og:site_name" content="Rego Technology">' . "\n";
 	echo '<meta property="og:type" content="' . esc_attr( $o['type'] ) . "\">\n";
 	echo '<meta property="og:title" content="' . esc_attr( $t ) . "\">\n";
