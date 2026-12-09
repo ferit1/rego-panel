@@ -1,6 +1,6 @@
 {
-  "version": "1.10.12",
-  "package": "https://github.com/ferit1/rego-panel/archive/8ee60e8483f1f875f68883bd5b89abdd161a615c.zip",
-  "notes": "Sitenin İngilizce sürümü /en/ altında; menünün sağ ucunda TR / EN dil seçici (Rego Site 1.9.11).",
+  "version": "1.10.13",
+  "package": "https://github.com/ferit1/rego-panel/archive/f4a1fa186a63cc969861d4bbfb4cd17f9a7eb9f9.zip",
+  "notes": "Blog yazıları, blog sayfası ve kategoriler İngilizce sitede de İngilizce (Rego Site 1.9.12).",
   "date": "2026-12-09"
 }
