@@ -14,7 +14,8 @@
   "cihaz-betascan": "3d-scanners/betascan",
   "cihaz-apex": "3d-scanners/apex",
   "cihaz-autoscan": "3d-scanners/autoscan",
-  "cihaz-vprobe": "3d-scanners/vprobe"
+  "cihaz-vprobe": "3d-scanners/vprobe",
+  "blog": "blog"
  },
  "seo": {
   "home": {
@@ -80,6 +81,10 @@
   "cihaz-vprobe": {
    "t": "V-Probe Optical Measuring Probe | Price Quote and Demo | Rego Technology",
    "d": "V-Probe – wireless optical measuring probe: 0.025 mm repeatability on deep holes and hidden points. Price quote, demo, installation and training from Rego Technology."
+  },
+  "blog": {
+   "t": "Blog | 3D Scanning and Reverse Engineering Guides | Rego Technology",
+   "d": "Guides on 3D scanning, reverse engineering and quality control with 3D scanning, regional service articles and notes from the field."
   }
  },
  "dict": {
@@ -858,6 +863,27 @@
   "İçeriğe geç": "Skip to content",
   "Parça metroloji sınıfı tarayıcıyla yerinde dijitalleştirilir.": "The part is digitised on site with a metrology-grade scanner.",
   "Tarama datasından üretime hazır parametrik CAD modeli kurulur.": "A production-ready parametric CAD model is built from the scan data.",
-  "Model tarama verisiyle karşılaştırılır, sapmalar raporlanır.": "The model is checked against the scan data and deviations are reported."
+  "Model tarama verisiyle karşılaştırılır, sapmalar raporlanır.": "The model is checked against the scan data and deviations are reported.",
+  "İçindekiler": "Contents",
+  "Parçanız için teklif alın": "Get a quote for your part",
+  "Benzer yazılar": "Related articles",
+  "Tümü": "All",
+  "3D tarama, tersine mühendislik ve kalite kontrol üzerine rehberler, bölgesel hizmet yazıları ve sahadan notlar.": "Guides on 3D scanning, reverse engineering and quality control, regional service articles and notes from the field.",
+  "3D Lazer Tarama": "3D Laser Scanning",
+  "3D Taramalı Kalite Kontrol": "Quality Control with 3D Scanning",
+  "Bölgesel Hizmetler": "Regional Services",
+  "Mikron Hassasiyetli 3D Lazer Tarama Hizmet": "Micron-Accurate 3D Laser Scanning Service",
+  "Mikron Hassasiyetli 3D Lazer Tarama Hizmeti": "Micron-Accurate 3D Laser Scanning Service",
+  "3D Lazer Taramalı Kalite Kontrol – Üretimde Güven & Doğruluk": "Quality Control with 3D Laser Scanning – Confidence and Accuracy in Production",
+  "Tersine Mühendislik Bölgesel Hizmetler": "Regional Reverse Engineering Services",
+  "Tersine Mühendislik: Eski Parçalardan Modern CAD Modelle": "Reverse Engineering: From Old Parts to Modern CAD Models",
+  "Tersine Mühendislik: Eski Parçalardan Modern CAD Modellere": "Reverse Engineering: From Old Parts to Modern CAD Models",
+  "Uncategorized": "Uncategorized",
+  "Ana sayfa": "Home",
+  "Henüz yazı yok.": "No posts yet.",
+  "Arama": "Search",
+  "Kategoriler": "Categories",
+  "Bu konuda destek mi gerekiyor?": "Need support with this?",
+  "Genel": "General"
  }
 }

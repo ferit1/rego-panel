@@ -67,7 +67,7 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Sitede değişiklik yapmak için: `site-plugin/rego-site` içinde düzenleyin, `rego-site.php` içindeki `Version` ve `REGO_SITE_VER` değerini artırın, ardından Rego Panel'i her zamanki gibi yeni sürüm olarak yayınlayın.
 - Sayfalar Elementor verisi olarak `data/pages.json` içinde; mevcut sitedeki sayfalar `rego_apply_patches()` (inc/advisor.php) ve `rego-site.php` içindeki sürüm geçişleriyle güncellenir.
 
-- **İngilizce site:** Türkçe varsayılan; İngilizce sayfalar `/en/` altında (ör. `/en/3d-scanning/`). Aynı WordPress sayfaları kullanılır, çıktı `data/en.json` sözlüğüyle çevrilir (`inc/i18n.php`). Menünün sağ ucunda TR / EN seçici var. Elementor'da bir yazı değişirse İngilizcesi `data/en.json`'a eklenene kadar o yazı Türkçe kalır. Blog yazıları çevrilmez.
+- **İngilizce site:** Türkçe varsayılan; İngilizce sayfalar `/en/` altında (ör. `/en/3d-scanning/`). Aynı WordPress sayfaları kullanılır, çıktı `data/en.json` sözlüğüyle çevrilir (`inc/i18n.php`). Menünün sağ ucunda TR / EN seçici var. Elementor'da bir yazı değişirse İngilizcesi `data/en.json`'a eklenene kadar o yazı Türkçe kalır. Blog yazılarının İngilizcesi `data/en-posts.json` (paragraf paragraf) ve `data/en-posts-index.json` (İngilizce adres, başlık, özet) dosyalarında; adresleri `/en/<ingilizce-slug>/`, blog sayfası `/en/blog/`, kategoriler `/en/category/<slug>/`. Sonradan eklenen yazılar çevrilene kadar Türkçe görünür.
 
 ## Yarım kalan ya da sonraya bırakılan işler
 
@@ -75,4 +75,4 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum: Panel → Ayarlar → Sunum bölümünden .html yüklenir (1.10.6). Slaytlar `rego_sunum_slides` seçeneğinde saklanır, Rego Site (1.9.6) önce ona bakar; eklentideki `sunum/slides.html` yalnızca yedektir. “Önceki sürüme dön” bir önceki yüklemeyi geri getirir.
 
-Son yayınlanan sürüm: **1.10.12** (2026-12-09), Rego Site **1.9.11**
+Son yayınlanan sürüm: **1.10.13** (2026-12-09), Rego Site **1.9.12**

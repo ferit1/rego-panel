@@ -21,6 +21,12 @@ function rego_en_data() {
 			$d = array();
 		}
 		$d += array( 'slugs' => array(), 'seo' => array(), 'dict' => array() );
+		// blog posts: their own file, keyed by the Turkish text of each paragraph, heading and list item
+		$pf = REGO_SITE_DIR . 'data/en-posts.json';
+		$pd = file_exists( $pf ) ? json_decode( (string) file_get_contents( $pf ), true ) : array();
+		if ( ! empty( $pd['dict'] ) && is_array( $pd['dict'] ) ) {
+			$d['dict'] += $pd['dict'];
+		}
 		// the file stores readable keys; look-ups use the normalised form
 		$n = array();
 		foreach ( $d['dict'] as $k => $v ) {
@@ -130,6 +136,7 @@ function rego_i18n_walk( $html, $cb, $attr_cb = null ) {
 function rego_i18n_translate_html( $html ) {
 	$home = untrailingslashit( home_url() );
 	$fix  = function ( $s ) use ( $home ) {
+		$s = preg_replace( '/\{\{LINK:([a-z0-9-]+)\}\}/', '{{HOME}}/$1/', $s );
 		return str_replace( '{{HOME}}', $home, $s );
 	};
 	$html = rego_i18n_walk(
@@ -167,10 +174,37 @@ function rego_page_key( $id ) {
 	return (string) get_post_meta( $id, '_rego_key', true );
 }
 
-/** English address of a page, or '' when the page has no English version. */
+/** Turkish post slug => its English translation (slug, title, seo_t, excerpt). */
+function rego_en_posts() {
+	static $p = null;
+	if ( null === $p ) {
+		$f = REGO_SITE_DIR . 'data/en-posts-index.json'; // kept apart from the big text file, which only English pages need
+		$p = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : array();
+		if ( ! is_array( $p ) ) {
+			$p = array();
+		}
+	}
+	return $p;
+}
+
+/** English data of a translated blog post, or null. */
+function rego_en_post( $id ) {
+	$p = get_post( $id );
+	if ( ! $p || 'post' !== $p->post_type ) {
+		return null;
+	}
+	$all = rego_en_posts();
+	return isset( $all[ $p->post_name ] ) ? $all[ $p->post_name ] : null;
+}
+
+/** English address of a page or blog post, or '' when it has no English version. */
 function rego_en_url_for( $id ) {
 	if ( (int) $id === (int) get_option( 'page_on_front' ) ) {
 		return home_url( '/en/' );
+	}
+	$ep = rego_en_post( $id );
+	if ( $ep ) {
+		return home_url( '/en/' . $ep['slug'] . '/' );
 	}
 	$s = rego_en_slugs();
 	$k = rego_page_key( $id );
@@ -196,6 +230,17 @@ function rego_en_path_map() {
 		$tr = wp_make_link_relative( get_permalink( $id ) );
 		if ( $tr && '/' !== $tr ) {
 			$map[ trailingslashit( $tr ) ] = '/en/' . $en . '/';
+		}
+	}
+	foreach ( rego_en_posts() as $tr_slug => $ep ) {
+		$p = get_page_by_path( $tr_slug, OBJECT, 'post' );
+		$tr = $p && 'publish' === $p->post_status ? wp_make_link_relative( get_permalink( $p ) ) : '/' . $tr_slug . '/';
+		$map[ trailingslashit( $tr ) ] = '/en/' . $ep['slug'] . '/';
+	}
+	foreach ( get_categories( array( 'hide_empty' => true ) ) as $c ) {
+		$tr = wp_make_link_relative( get_category_link( $c ) );
+		if ( $tr ) {
+			$map[ trailingslashit( $tr ) ] = '/en/category/' . $c->slug . '/';
 		}
 	}
 	set_transient( 'rego_en_paths', $map, DAY_IN_SECONDS );
@@ -258,6 +303,23 @@ add_filter( 'request', function ( $q ) {
 		if ( false !== $key ) {
 			$id = rego_find_by_key( $key );
 		}
+		// a category of the blog: /en/category/<slug>/
+		if ( ! $id && preg_match( '#^category/([^/]+)$#', $path, $m ) && term_exists( $m[1], 'category' ) ) {
+			$GLOBALS['rego_is_en'] = true;
+			return array( 'category_name' => $m[1] );
+		}
+		// a translated blog post: /en/<english-slug>/
+		if ( ! $id ) {
+			foreach ( rego_en_posts() as $tr_slug => $ep ) {
+				if ( $ep['slug'] === $path ) {
+					$p = get_page_by_path( $tr_slug, OBJECT, 'post' );
+					if ( $p && 'publish' === $p->post_status ) {
+						$GLOBALS['rego_is_en'] = true;
+						return array( 'p' => $p->ID );
+					}
+				}
+			}
+		}
 	}
 	if ( ! $id || 'publish' !== get_post_status( $id ) ) {
 		return array( 'error' => '404' );
@@ -285,7 +347,7 @@ add_filter( 'language_attributes', function ( $o ) {
 
 /* hreflang: tells Google which address is the Turkish and which the English page */
 add_action( 'wp_head', function () {
-	if ( ! is_singular( 'page' ) && ! is_front_page() ) {
+	if ( ! is_singular( array( 'page', 'post' ) ) && ! is_front_page() ) {
 		return;
 	}
 	$id = get_queried_object_id();
@@ -301,6 +363,10 @@ add_action( 'wp_head', function () {
 
 /* English titles and descriptions */
 function rego_en_seo( $id ) {
+	$ep = rego_en_post( $id );
+	if ( $ep ) {
+		return array( 't' => $ep['seo_t'], 'd' => $ep['excerpt'] );
+	}
 	$s = rego_en_data()['seo'];
 	$k = (int) $id === (int) get_option( 'page_on_front' ) ? 'home' : rego_page_key( $id );
 	return isset( $s[ $k ] ) ? $s[ $k ] : array();
@@ -328,16 +394,20 @@ function rego_lang_switch_html() {
 	if ( is_front_page() ) {
 		$tr = home_url( '/' );
 		$en = home_url( '/en/' );
-	} elseif ( is_singular( 'page' ) ) {
+	} elseif ( is_singular( array( 'page', 'post' ) ) ) {
 		$id = get_queried_object_id();
 		$tr = get_permalink( $id );
 		$en = rego_en_url_for( $id );
+	} elseif ( is_category() ) {
+		$c  = get_queried_object();
+		$tr = get_category_link( $c );
+		$en = home_url( '/en/category/' . $c->slug . '/' );
 	}
 	if ( ! $tr ) {
 		$tr = home_url( '/' );
 	}
 	if ( ! $en ) {
-		$en = home_url( '/en/' ); // pages without English (blog) lead to the English home page
+		$en = home_url( '/en/' ); // pages without an English version lead to the English home page
 	}
 	$is = rego_is_en();
 	return '<nav class="rg-lang" aria-label="' . ( $is ? 'Language' : 'Dil' ) . '">'
@@ -358,3 +428,29 @@ add_filter( 'rego_template_html', function ( $html, $id ) {
 	}
 	return false === $pos ? $sw . $html : substr( $html, 0, $pos ) . $sw . substr( $html, $pos );
 }, 10, 2 );
+
+/* ------------------------------------------------------------------ blog posts in English */
+add_filter( 'the_title', function ( $t, $id = 0 ) {
+	if ( rego_is_en() && $id ) {
+		$ep = rego_en_post( $id );
+		if ( $ep && ! empty( $ep['title'] ) ) {
+			return $ep['title'];
+		}
+	}
+	return $t;
+}, 20, 2 );
+
+add_filter( 'get_the_excerpt', function ( $ex, $post = null ) {
+	if ( rego_is_en() && $post ) {
+		$ep = rego_en_post( $post->ID );
+		if ( $ep && ! empty( $ep['excerpt'] ) ) {
+			return $ep['excerpt'];
+		}
+	}
+	return $ex;
+}, 20, 2 );
+
+/* a new or renamed page/post changes the address map */
+add_action( 'save_post', function () {
+	delete_transient( 'rego_en_paths' );
+} );

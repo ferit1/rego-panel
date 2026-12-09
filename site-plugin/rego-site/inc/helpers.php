@@ -71,8 +71,16 @@ function rego_cat_names() {
 }
 
 function rego_tr_date( $ts ) {
+	if ( function_exists( 'rego_is_en' ) && rego_is_en() ) {
+		return date( 'j F Y', $ts );
+	}
 	$mon = array( 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık' );
 	return (int) date( 'j', $ts ) . ' ' . $mon[ (int) date( 'n', $ts ) - 1 ] . ' ' . date( 'Y', $ts );
+}
+
+/** "6 dk okuma" / "6 min read" */
+function rego_rt_text( $rt ) {
+	return $rt . ( function_exists( 'rego_is_en' ) && rego_is_en() ? ' min read' : ' dk okuma' );
 }
 
 function rego_arrow_svg() {
@@ -81,13 +89,19 @@ function rego_arrow_svg() {
 
 /** Short category label for cards and filters (long legacy names stay as the category title). */
 function rego_cat_label( $term ) {
-	$short = array( 'tersine-muhendislik' => 'Tersine Mühendislik', 'bolgesel-hizmetler' => 'Bölgesel Hizmetler', 'kalite-kontrol' => '3D Taramalı Kalite Kontrol', '3d-lazer-tarama' => '3D Lazer Tarama' );
+	$en    = function_exists( 'rego_is_en' ) && rego_is_en();
+	$short = $en
+		? array( 'tersine-muhendislik' => 'Reverse Engineering', 'bolgesel-hizmetler' => 'Regional Services', 'kalite-kontrol' => 'Quality Control with 3D Scanning', '3d-lazer-tarama' => '3D Laser Scanning' )
+		: array( 'tersine-muhendislik' => 'Tersine Mühendislik', 'bolgesel-hizmetler' => 'Bölgesel Hizmetler', 'kalite-kontrol' => '3D Taramalı Kalite Kontrol', '3d-lazer-tarama' => '3D Lazer Tarama' );
 	if ( isset( $short[ $term->slug ] ) ) {
 		return $short[ $term->slug ];
 	}
 	$n = $term->name;
 	if ( false !== ( $i = mb_strpos( $n, ':' ) ) ) {
 		$n = mb_substr( $n, 0, $i );
+	}
+	if ( $en && null !== ( $t = rego_i18n_lookup( $n ) ) ) {
+		$n = wp_strip_all_tags( $t );
 	}
 	return $n;
 }

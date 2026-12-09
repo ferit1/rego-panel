@@ -16,7 +16,7 @@ $title = get_the_title();
 $h  = '<article class="post">';
 $h .= '<section class="wide sp-hero bl-hero post-hero"><div class="wide-in"><div class="blob a1" style="background:var(--teal)"></div><div class="blob a2" style="background:var(--violet)"></div><div class="dots"></div><div class="noise"></div>';
 $h .= '<nav class="crumb" aria-label="Konum"><a href="' . esc_url( $home ) . '">Ana sayfa</a><span>/</span><a href="' . esc_url( $blogp ) . '">Blog</a>' . ( $cats ? '<span>/</span><a href="' . esc_url( get_category_link( $cats[0] ) ) . '"><b>' . esc_html( rego_cat_label( $cats[0] ) ) . '</b></a>' : '' ) . '</nav>';
-$h .= '<h1 class="post-h1">' . esc_html( $title ) . '</h1><p class="post-meta"><span>' . esc_html( rego_tr_date( get_post_time( 'U' ) ) ) . '</span>' . ( $rt ? '<span>' . esc_html( $rt ) . ' dk okuma</span>' : '' ) . ( $cats ? '<span>' . esc_html( implode( ' · ', array_map( 'rego_cat_label', $cats ) ) ) . '</span>' : '' ) . '</p>';
+$h .= '<h1 class="post-h1">' . esc_html( $title ) . '</h1><p class="post-meta"><span>' . esc_html( rego_tr_date( get_post_time( 'U' ) ) ) . '</span>' . ( $rt ? '<span>' . esc_html( rego_rt_text( $rt ) ) . '</span>' : '' ) . ( $cats ? '<span>' . esc_html( implode( ' · ', array_map( 'rego_cat_label', $cats ) ) ) . '</span>' : '' ) . '</p>';
 if ( $img ) {
 	$h .= '<figure class="post-cover" style="background:' . esc_attr( $bg ? $bg : '#2a2c2c' ) . '"><img src="' . esc_url( $img ) . '" alt="' . esc_attr( $title ) . '"' . ( $bg ? ' class="contain"' : '' ) . '></figure>';
 }

@@ -132,7 +132,7 @@ function rego_post_card( $post, $feat = false ) {
 	if ( $img ) {
 		$h .= '<img src="' . esc_url( $img ) . '" alt="' . $alt . '" loading="lazy"' . ( $bg ? ' class="contain"' : '' ) . '>';
 	}
-	$h .= '</div><div class="bl-cb"><p class="bl-meta"><span class="badge" style="color:var(--green)">' . esc_html( $cat ) . '</span><span>' . esc_html( rego_tr_date( get_post_time( 'U', false, $post ) ) ) . ( $rt ? ' · ' . esc_html( $rt ) . ' dk okuma' : '' ) . '</span></p>';
+	$h .= '</div><div class="bl-cb"><p class="bl-meta"><span class="badge" style="color:var(--green)">' . esc_html( $cat ) . '</span><span>' . esc_html( rego_tr_date( get_post_time( 'U', false, $post ) ) ) . ( $rt ? ' · ' . esc_html( rego_rt_text( $rt ) ) : '' ) . '</span></p>';
 	$h .= '<h3 class="' . ( $feat ? 'h4' : 'h5' ) . '">' . esc_html( get_the_title( $post ) ) . '</h3><p class="bl-ex">' . esc_html( get_the_excerpt( $post ) ) . '</p><span class="bl-more">Devamını oku ' . rego_arrow_svg() . '</span></div></a>';
 	return $h;
 }

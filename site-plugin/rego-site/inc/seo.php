@@ -72,7 +72,16 @@ function rego_seo_current() {
 		$o['d']   = $t->description ? $t->description : $t->name . ' üzerine Rego Technology blog yazıları.';
 		$o['url'] = get_category_link( $t );
 	}
-	if ( function_exists( 'rego_is_en' ) && rego_is_en() && ( is_front_page() || is_singular( 'page' ) ) ) {
+	if ( function_exists( 'rego_is_en' ) && rego_is_en() && is_category() ) {
+		$t        = get_queried_object();
+		$label    = rego_cat_label( $t );
+		$desc     = $t->description ? rego_i18n_lookup( $t->description ) : null;
+		$o['t']   = $label . ' Articles | Rego Technology';
+		$o['d']   = $desc ? wp_strip_all_tags( $desc ) : 'Rego Technology blog articles on ' . $label . '.';
+		$o['url'] = home_url( '/en/category/' . $t->slug . '/' );
+		$o['ld']  = array();
+	}
+	if ( function_exists( 'rego_is_en' ) && rego_is_en() && ( is_front_page() || is_singular( array( 'page', 'post' ) ) ) ) {
 		$id  = get_queried_object_id();
 		$en  = rego_en_seo( $id );
 		$o['t']   = ! empty( $en['t'] ) ? $en['t'] : $o['t'];
