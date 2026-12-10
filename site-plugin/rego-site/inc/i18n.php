@@ -133,6 +133,16 @@ function rego_i18n_walk( $html, $cb, $attr_cb = null ) {
 	}, $out );
 }
 
+/** Tag names in order, e.g. "small,/small,b,/b": two texts with the same tags can replace each other. */
+function rego_i18n_tags( $s ) {
+	preg_match_all( '#<(/?)([a-z0-9]+)#i', (string) $s, $m, PREG_SET_ORDER );
+	$o = array();
+	foreach ( $m as $x ) {
+		$o[] = $x[1] . strtolower( $x[2] );
+	}
+	return implode( ',', array_diff( $o, array( 'br', '/br' ) ) );
+}
+
 function rego_i18n_translate_html( $html ) {
 	$home = untrailingslashit( home_url() );
 	$fix  = function ( $s ) use ( $home ) {
@@ -143,7 +153,16 @@ function rego_i18n_translate_html( $html ) {
 		$html,
 		function ( $text ) use ( $fix ) {
 			$t = rego_i18n_lookup( $text );
-			return null === $t ? null : $fix( $t );
+			if ( null === $t ) {
+				return null;
+			}
+			// The translation must carry the same tags as the text it replaces; otherwise
+			// (the page markup changed since it was written) the layout would break, so only
+			// the plain text pieces are translated.
+			if ( rego_i18n_tags( $t ) !== rego_i18n_tags( $text ) ) {
+				return '' === rego_i18n_tags( $text ) ? $fix( wp_strip_all_tags( $t ) ) : null;
+			}
+			return $fix( $t );
 		},
 		function ( $tag ) {
 			if ( ! preg_match( REGO_I18N_ATTR, $tag ) ) {
