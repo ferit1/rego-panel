@@ -1,6 +1,6 @@
 {
-  "version": "1.10.23",
-  "package": "https://github.com/ferit1/rego-panel/archive/d5226dfb02b59b2ec17f847e35151ef65b0c5f4f.zip",
-  "notes": "Sunum: Jet uçağı slaytında '1 mm altı doğrulama' kutusu kaldırıldı, yerine sağ/sol ölçüm noktaları haritası kondu (Rego Site 1.9.19).",
+  "version": "1.10.24",
+  "package": "https://github.com/ferit1/rego-panel/archive/8afeca1e2f2e234bae9f505c137afc0f7a01cff7.zip",
+  "notes": "Sunum: Jet uçağı slaytında Ölçüm bölgesi / Tarama / 3D veri fotoğrafları geri geldi, yanlarına Ölçüm (nokta haritası) kutusu eklendi (Rego Site 1.9.20).",
   "date": "2026-12-11"
 }
