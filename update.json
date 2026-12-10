@@ -1,6 +1,6 @@
 {
-  "version": "1.10.16",
-  "package": "https://github.com/ferit1/rego-panel/archive/b0f8454bdf604c7a371a45ffb6a60ee0e1a4808e.zip",
-  "notes": "Siteden gelen her form mesajının kopyası technologyrego@gmail.com adresine \"Site formu: …\" konusuyla gider.",
+  "version": "1.10.17",
+  "package": "https://github.com/ferit1/rego-panel/archive/715ecd1efdb4a737d3904b231874179046fe5694.zip",
+  "notes": "Form gönderilince çıkan HTTP 500 hatası giderildi: Gmail kopyası sitenin kendi adresinden gider, bildirimlerdeki bir hata formu bozmaz (Rego Site 1.9.15).",
   "date": "2026-12-11"
 }
