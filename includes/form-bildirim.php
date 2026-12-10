@@ -39,3 +39,28 @@ add_action( 'wp_insert_post', function ( $id, $post, $update ) {
 		}
 	}
 }, 20, 3 );
+
+/*
+ * Her yeni form mesajının bir kopyası technologyrego@gmail.com adresine gider (konu "Site formu: …").
+ * Böylece mesajlar WordPress paneline girmeden de takip edilebilir.
+ */
+add_action( 'wp_insert_post', function ( $id, $post, $update ) {
+	if ( $update || 'rego_mesaj' !== $post->post_type || wp_is_post_revision( $id ) || get_post_meta( $id, '_rego_gmail_kopya', true ) ) {
+		return;
+	}
+	update_post_meta( $id, '_rego_gmail_kopya', 1 );
+	$alici = apply_filters( 'rego_form_kopya_adresi', 'technologyrego@gmail.com' );
+	if ( ! $alici ) {
+		return;
+	}
+	$govde  = 'Başlık: ' . $post->post_title . "\n";
+	$govde .= 'Tarih: ' . get_post_time( 'd.m.Y H:i', false, $post ) . "\n\n";
+	$govde .= trim( wp_strip_all_tags( (string) $post->post_content ) ) . "\n\n";
+	$govde .= 'Mesajı sitede aç: ' . admin_url( 'post.php?post=' . (int) $id . '&action=edit' ) . "\n";
+	$basliklar = array( 'Content-Type: text/plain; charset=UTF-8' );
+	$eposta    = preg_match( '/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i', (string) $post->post_content, $em ) ? $em[0] : '';
+	if ( $eposta && is_email( $eposta ) ) {
+		$basliklar[] = 'Reply-To: ' . $eposta; // "Yanıtla" doğrudan formu dolduran kişiye gider
+	}
+	wp_mail( $alici, 'Site formu: ' . $post->post_title, $govde, $basliklar );
+}, 25, 3 );
