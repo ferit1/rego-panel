@@ -52,8 +52,8 @@
     });
   }
 
-  function go(n, dir) {
-    if (n < 0 || n >= N || n === cur || busy) return;
+  function go(n, dir, instant) {
+    if (n < 0 || n >= N || n === cur || (busy && !instant)) return;
     dir = dir || (n > cur ? 1 : -1);
     var prev = cur, A = S[prev], B = S[n];
     hydrate(n); hydrate(n + 1); hydrate(n + 2); hydrate(n - 1);
@@ -63,7 +63,7 @@
     if (A) {
       A.classList.remove('on'); A.classList.add('out');
       videos(prev, false);
-      if (!reduce && B.animate && prev !== -1) {
+      if (!reduce && !instant && B.animate && prev !== -1) {
         busy = true;
         var d = 700, done = function () { A.classList.remove('out'); busy = false; };
         if (tr === 'push') {
@@ -77,6 +77,7 @@
     } else { builds(n, 150); }
     videos(n, true);
     if (nEl) nEl.textContent = (n + 1) + ' / ' + N;
+    if (ov) markOv();
     if (prog) prog.style.width = ((n + 1) / N * 100) + '%';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
   }
@@ -87,6 +88,15 @@
   D.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     var k = e.key;
+    if (ovOpen()) {
+      if (k === 'Escape' || k === 'g' || k === 'G') { e.preventDefault(); closeOv(); }
+      else if (/^[0-9]$/.test(k)) { e.preventDefault(); closeOv(); typeNum(k); }
+      return;
+    }
+    if (/^[0-9]$/.test(k)) { e.preventDefault(); typeNum(k); return; }
+    if (k === 'Enter' && numBuf) { e.preventDefault(); jumpNum(); return; }
+    if (k === 'Escape' && numBuf) { numBuf = ''; numShow(); return; }
+    if (k === 'g' || k === 'G' || k === 'o' || k === 'O') { e.preventDefault(); openOv(); return; }
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
     else if (k === 'Home') { e.preventDefault(); go(0, -1); }
@@ -119,9 +129,70 @@
     b.addEventListener('click', function (e) {
       e.stopPropagation();
       var a = b.getAttribute('data-rs');
-      if (a === 'prev') prev(); else if (a === 'next') next(); else if (a === 'full') full();
+      if (a === 'prev') prev(); else if (a === 'next') next(); else if (a === 'full') full(); else if (a === 'grid') openOv();
     });
   });
+
+  /* hızlı geçiş: slayt numarası yazıp Enter, ya da tüm slaytların küçük resimli listesi (G) */
+  var numBuf = '', numTm, numEl = D.createElement('div');
+  numEl.className = 'rs-goto'; numEl.setAttribute('aria-live', 'polite'); D.body.appendChild(numEl);
+  function numShow() { numEl.textContent = numBuf ? 'Slayt ' + numBuf + ' ↵' : ''; numEl.classList.toggle('on', !!numBuf); }
+  function typeNum(d) {
+    numBuf = (numBuf + d).slice(-3); numShow();
+    clearTimeout(numTm); numTm = setTimeout(jumpNum, 1400);
+  }
+  function jumpNum() {
+    clearTimeout(numTm);
+    var n = parseInt(numBuf, 10); numBuf = ''; numShow();
+    if (n >= 1 && n <= N) go(n - 1, 0, Math.abs(n - 1 - cur) > 1);
+  }
+
+  var ov = null;
+  function title(s) {
+    var h = s.querySelector('h1,h2');
+    var t = (h ? h.textContent : (s.querySelector('p') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    return t.length > 46 ? t.slice(0, 44) + '…' : t;
+  }
+  function buildOv() {
+    ov = D.createElement('div'); ov.className = 'rs-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Tüm slaytlar');
+    var head = '<div class="rs-ov-h"><b>Tüm slaytlar</b><span>Tıklayın ya da numara yazıp Enter’a basın · Esc: kapat</span><button type="button" class="rs-ov-x" aria-label="Kapat">×</button></div>';
+    var grid = D.createElement('div'); grid.className = 'rs-ov-g';
+    S.forEach(function (s, i) {
+      var b = D.createElement('button'); b.type = 'button'; b.className = 'rs-th'; b.setAttribute('data-i', i);
+      var box = D.createElement('div'); box.className = 'rs-th-b';
+      var c = s.cloneNode(true);
+      c.removeAttribute('id'); c.className = 'rs-th-s';
+      [].forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+      [].forEach.call(c.querySelectorAll('[data-build-in]'), function (x) { x.removeAttribute('data-build-in'); });
+      [].forEach.call(c.querySelectorAll('video'), function (v) {
+        var im = D.createElement('img'); im.setAttribute('style', v.getAttribute('style') || ''); im.setAttribute('data-src', v.getAttribute('data-poster') || '');
+        v.parentNode.replaceChild(im, v);
+      });
+      [].forEach.call(c.querySelectorAll('img'), function (im) { var u = im.getAttribute('data-src') || im.getAttribute('src'); im.removeAttribute('src'); if (u) { im.loading = 'lazy'; im.src = u; } });
+      box.appendChild(c); b.appendChild(box);
+      var cap = D.createElement('span'); cap.className = 'rs-th-c'; cap.innerHTML = '<i>' + (i + 1) + '</i>';
+      cap.appendChild(D.createTextNode(title(s))); b.appendChild(cap);
+      grid.appendChild(b);
+    });
+    ov.innerHTML = head; ov.appendChild(grid); D.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target.closest('.rs-ov-x')) { closeOv(); return; }
+      var t = e.target.closest('.rs-th'); if (!t) return;
+      var n = +t.getAttribute('data-i'); closeOv(); go(n, 0, Math.abs(n - cur) > 1);
+    });
+  }
+  function markOv() {
+    [].forEach.call(ov.querySelectorAll('.rs-th'), function (b, i) { b.classList.toggle('cur', i === cur); });
+  }
+  function ovOpen() { return ov && ov.classList.contains('on'); }
+  function openOv() {
+    if (!ov) buildOv();
+    markOv(); ov.classList.add('on'); D.body.classList.add('rs-ov-open');
+    var c = ov.querySelector('.rs-th.cur'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); }
+  }
+  function closeOv() { if (ov) ov.classList.remove('on'); D.body.classList.remove('rs-ov-open'); }
+  if (nEl) { nEl.setAttribute('role', 'button'); nEl.setAttribute('tabindex', '0'); nEl.title = 'Tüm slaytlar (G)'; nEl.addEventListener('click', function (e) { e.stopPropagation(); openOv(); }); }
 
   /* show controls on activity */
   var tm;

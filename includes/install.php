@@ -355,6 +355,7 @@ function rego_panel_activate() {
 	rego_panel_migrate_v22();
 	rego_panel_migrate_v23();
 	rego_panel_migrate_v24();
+	rego_panel_migrate_v25();
 	if ( function_exists( 'rego_blog_cta_duzelt' ) ) {
 		did_action( 'init' ) ? rego_blog_cta_duzelt() : add_action( 'init', 'rego_blog_cta_duzelt', 20 );
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
@@ -607,6 +608,54 @@ function rego_panel_migrate_v24() {
 		$yeni = preg_replace_callback( '#<section id="jet".*?</section>\n?#s', function () use ( $jet ) { return $jet; }, $html, 1 );
 		if ( is_string( $yeni ) && '' !== $yeni ) {
 			update_option( $opt, $yeni, false );
+		}
+	}
+}
+
+/** Sunum: Redstar Aviation logosu üst referanslara, Can Makina ikinci sayfaya; New Holland özel projesi kaldırıldı, özel projeler yeniden numaralandı (panelden yüklenmiş sunumda da). */
+function rego_panel_migrate_v25() {
+	if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '25', '>=' ) ) {
+		return;
+	}
+	$big   = '    <div style="width:398px; height:140px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:18px 32px; background:#ffffff; border-radius:16px">
+      <img data-src="{{SM}}/d37f83653e649465e7240c317b27258b.png" alt="Can Makina" style="width:330px; height:100px; object-fit:contain" decoding="async">
+    </div>
+';
+	$tem   = 'alt="TEMSAN Millî Enerji Teknolojileri" style="width:330px; height:100px; object-fit:contain" decoding="async">
+    </div>
+';
+	$red   = '    <div style="width:398px; height:140px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:18px 32px; background:#ffffff; border-radius:16px">
+      <img data-src="https://www.regotechnology.com/wp-content/plugins/rego-site/sunum/media/redstar-aviation.png" alt="Redstar Aviation" style="width:330px; height:100px; object-fit:contain" decoding="async">
+    </div>
+';
+	$erel  = '    <div style="width:224px; height:116px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:14px; background:#ffffff; border-radius:12px">
+      <img data-src="{{SM}}/fbc390a0f4ffa4bcc421576cef8895b3.png" alt="Erel Savunma"';
+	$can   = '    <div style="width:224px; height:116px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:14px; background:#ffffff; border-radius:12px">
+      <img data-src="{{SM}}/d37f83653e649465e7240c317b27258b.png" alt="Can Makina" style="width:196px; height:88px; object-fit:contain" decoding="async">
+    </div>
+';
+	foreach ( array( 'rego_sunum_slides', 'rego_sunum_slides_onceki' ) as $opt ) {
+		$html = (string) get_option( $opt, '' );
+		if ( '' === $html ) {
+			continue;
+		}
+		$eski = $html;
+		if ( false === strpos( $html, 'alt="Redstar Aviation"' ) && false !== strpos( $html, $tem ) ) {
+			$html = str_replace( $tem, $tem . $red, $html );
+		}
+		if ( false !== strpos( $html, $big ) && false !== strpos( $html, $erel ) ) {
+			$html = str_replace( $big, '', $html );
+			$html = str_replace( $erel, $can . $erel, $html );
+		}
+		$html = preg_replace( '#<section id="traktor".*?</section>\n?#s', '', $html, 1 );
+		$html = str_replace( '· New Holland ·', '·', $html );
+		$top  = preg_match_all( '#Özel \d\d / \d\d<#u', $html );
+		if ( $top ) {
+			$i    = 0;
+			$html = preg_replace_callback( '#Özel \d\d / \d\d<#u', function () use ( &$i, $top ) { $i++; return sprintf( 'Özel %02d / %d<', $i, $top ); }, $html );
+		}
+		if ( is_string( $html ) && '' !== $html && $html !== $eski ) {
+			update_option( $opt, $html, false );
 		}
 	}
 }

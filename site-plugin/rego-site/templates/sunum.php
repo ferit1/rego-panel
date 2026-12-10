@@ -43,11 +43,12 @@ $rs_logo   = file_exists( $rs_dir . '/ba57eb2705f2be6597184235851b8a29.png' ) ? 
 	<div id="rs-stage"><?php echo rego_sunum_html(); // phpcs:ignore -- deck markup built by the plugin ?></div>
 </div>
 <div class="rs-prog" aria-hidden="true"></div>
-<div class="rs-hint">← → tuşları, tıklama ya da kaydırma ile ilerleyin · F: tam ekran</div>
+<div class="rs-hint">← → ile ilerleyin · G: tüm slaytlar · numara + Enter: o slayta git · F: tam ekran</div>
 <nav class="rs-bar" aria-label="Sunum kontrolleri">
 	<button type="button" data-rs="prev" aria-label="Önceki slayt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
 	<span class="rs-n">1 / 1</span>
 	<button type="button" data-rs="next" aria-label="Sonraki slayt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+	<button type="button" data-rs="grid" aria-label="Tüm slaytlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
 	<button type="button" data-rs="full" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
 </nav>
 <script src="<?php echo esc_url( REGO_SITE_URL . 'assets/sunum.js?v=' . $rs_ver ); ?>"></script>
