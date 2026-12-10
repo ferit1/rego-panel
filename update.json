@@ -1,6 +1,6 @@
 {
-  "version": "1.10.17",
-  "package": "https://github.com/ferit1/rego-panel/archive/715ecd1efdb4a737d3904b231874179046fe5694.zip",
-  "notes": "Form gönderilince çıkan HTTP 500 hatası giderildi: Gmail kopyası sitenin kendi adresinden gider, bildirimlerdeki bir hata formu bozmaz (Rego Site 1.9.15).",
+  "version": "1.10.18",
+  "package": "https://github.com/ferit1/rego-panel/archive/d03f72c9e6252990cf0c201ed7b9ee8d69270dc8.zip",
+  "notes": "Ayarlar'a E-posta gönderimi (SMTP) bölümü ve 'Test maili gönder' düğmesi eklendi.",
   "date": "2026-12-11"
 }
