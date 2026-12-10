@@ -1,6 +1,6 @@
 {
-  "version": "1.10.24",
-  "package": "https://github.com/ferit1/rego-panel/archive/8afeca1e2f2e234bae9f505c137afc0f7a01cff7.zip",
-  "notes": "Sunum: Jet uçağı slaytında Ölçüm bölgesi / Tarama / 3D veri fotoğrafları geri geldi, yanlarına Ölçüm (nokta haritası) kutusu eklendi (Rego Site 1.9.20).",
+  "version": "1.10.25",
+  "package": "https://github.com/ferit1/rego-panel/archive/4baa16d6f2ad58605a7cd3fc900f1b2954a5ff02.zip",
+  "notes": "Sunum: hızlı slayt geçişi (sağ alttaki ızgara düğmesi ya da G tuşu ile tüm slaytlar; numara yazıp Enter). Redstar Aviation logosu üst referanslara eklendi, Can Makina ikinci sayfaya taşındı, New Holland özel projesi kaldırıldı (12 özel proje) (Rego Site 1.9.21).",
   "date": "2026-12-11"
 }
