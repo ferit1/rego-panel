@@ -1,6 +1,6 @@
 {
-  "version": "1.10.15",
-  "package": "https://github.com/ferit1/rego-panel/archive/4b22796cf362bbe63f877cb0ea7b3df44ca75a81.zip",
-  "notes": "Referans logolarında Onar-San Makina yerine Redstar Aviation (Rego Site 1.9.14).",
-  "date": "2026-12-10"
+  "version": "1.10.16",
+  "package": "https://github.com/ferit1/rego-panel/archive/b0f8454bdf604c7a371a45ffb6a60ee0e1a4808e.zip",
+  "notes": "Siteden gelen her form mesajının kopyası technologyrego@gmail.com adresine \"Site formu: …\" konusuyla gider.",
+  "date": "2026-12-11"
 }
