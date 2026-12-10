@@ -76,4 +76,4 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum: Panel → Ayarlar → Sunum bölümünden .html yüklenir (1.10.6). Slaytlar `rego_sunum_slides` seçeneğinde saklanır, Rego Site (1.9.6) önce ona bakar; eklentideki `sunum/slides.html` yalnızca yedektir. “Önceki sürüme dön” bir önceki yüklemeyi geri getirir.
 
-Son yayınlanan sürüm: **1.10.16** (2026-12-11), Rego Site **1.9.14**
+Son yayınlanan sürüm: **1.10.17** (2026-12-11), Rego Site **1.9.15**

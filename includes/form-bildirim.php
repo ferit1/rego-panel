@@ -16,6 +16,15 @@ add_action( 'wp_insert_post', function ( $id, $post, $update ) {
 		return;
 	}
 	update_post_meta( $id, '_rego_bildirildi', 1 );
+	try {
+		rego_form_bildirim_gonder( $id, $post );
+	} catch ( Throwable $e ) {
+		error_log( 'rego form bildirim: ' . $e->getMessage() );
+		update_option( 'rego_form_son_hata', current_time( 'mysql' ) . ' bildirim: ' . $e->getMessage(), false );
+	}
+}, 20, 3 );
+
+function rego_form_bildirim_gonder( $id, $post ) {
 	global $wpdb;
 	$c      = (string) $post->post_content;
 	$ad     = rego_form_alan( $c, 'Ad\s*soyad' );
@@ -38,7 +47,7 @@ add_action( 'wp_insert_post', function ( $id, $post, $update ) {
 			rego_wa_gonder( $uid, $baslik, $mesaj );
 		}
 	}
-}, 20, 3 );
+}
 
 /*
  * Her yeni form mesajının bir kopyası technologyrego@gmail.com adresine gider (konu "Site formu: …").
@@ -58,9 +67,18 @@ add_action( 'wp_insert_post', function ( $id, $post, $update ) {
 	$govde .= trim( wp_strip_all_tags( (string) $post->post_content ) ) . "\n\n";
 	$govde .= 'Mesajı sitede aç: ' . admin_url( 'post.php?post=' . (int) $id . '&action=edit' ) . "\n";
 	$basliklar = array( 'Content-Type: text/plain; charset=UTF-8' );
+	if ( function_exists( 'rego_mail_from' ) ) {
+		$basliklar[] = 'From: Rego Technology Web <' . rego_mail_from() . '>'; // the site's own address, like the main form e-mail
+	}
 	$eposta    = preg_match( '/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i', (string) $post->post_content, $em ) ? $em[0] : '';
 	if ( $eposta && is_email( $eposta ) ) {
 		$basliklar[] = 'Reply-To: ' . $eposta; // "Yanıtla" doğrudan formu dolduran kişiye gider
 	}
-	wp_mail( $alici, 'Site formu: ' . $post->post_title, $govde, $basliklar );
+	try {
+		wp_mail( $alici, 'Site formu: ' . $post->post_title, $govde, $basliklar );
+	} catch ( Throwable $e ) {
+		// the site's mail setup can throw; the form must still answer "message received"
+		error_log( 'rego form kopya: ' . $e->getMessage() );
+		update_option( 'rego_form_son_hata', current_time( 'mysql' ) . ' kopya: ' . $e->getMessage(), false );
+	}
 }, 25, 3 );

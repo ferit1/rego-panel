@@ -78,12 +78,17 @@ function rego_form_handler() {
 			$firma = trim( $v );
 		}
 	}
-	wp_insert_post( array(
-		'post_type'    => 'rego_mesaj',
-		'post_status'  => 'private',
-		'post_title'   => ( $name ? $name : $email ) . ( $firma ? ' (' . $firma . ')' : '' ) . ' – ' . current_time( 'd.m.Y H:i' ),
-		'post_content' => $body,
-	) );
+	try {
+		wp_insert_post( array(
+			'post_type'    => 'rego_mesaj',
+			'post_status'  => 'private',
+			'post_title'   => ( $name ? $name : $email ) . ( $firma ? ' (' . $firma . ')' : '' ) . ' – ' . current_time( 'd.m.Y H:i' ),
+			'post_content' => $body,
+		) );
+	} catch ( Throwable $e ) {
+		// a notification hook failed after the message was saved: the visitor still gets the "received" answer
+		error_log( 'rego_form kayıt: ' . $e->getMessage() );
+	}
 
 	rego_send_form_mail( $clean, $name, $email, $page );
 	while ( ob_get_level() > $lvl ) {
