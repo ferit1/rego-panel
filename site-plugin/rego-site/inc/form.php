@@ -53,6 +53,10 @@ function rego_form_handler() {
 		if ( '' === $label ) {
 			continue;
 		}
+		// technical fields (reCAPTCHA answer, nonces, honeypot…) are not part of the message
+		if ( preg_match( '/^(g-recaptcha-response|h-captcha-response|cf-turnstile-response|recaptcha|_wp|_wpnonce|nonce|action|token|honeypot|hp_|lang$)/i', $label ) || preg_match( '/(nonce|_token|_hp)$/i', $label ) ) {
+			continue;
+		}
 		$clean[ $label ] = $val;
 		if ( ! $email && is_email( $val ) ) {
 			$email = $val;
