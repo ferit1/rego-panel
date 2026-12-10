@@ -1,6 +1,6 @@
 {
-  "version": "1.10.18",
-  "package": "https://github.com/ferit1/rego-panel/archive/d03f72c9e6252990cf0c201ed7b9ee8d69270dc8.zip",
-  "notes": "Ayarlar'a E-posta gönderimi (SMTP) bölümü ve 'Test maili gönder' düğmesi eklendi.",
+  "version": "1.10.19",
+  "package": "https://github.com/ferit1/rego-panel/archive/58bd06948a71dc840d2499df691ce36ed75d313b.zip",
+  "notes": "E-posta gönderimi ayarları hazır dolduruldu (mail.regotechnology.com, 465, SSL, info@regotechnology.com); yalnızca şifre girilecek.",
   "date": "2026-12-11"
 }
