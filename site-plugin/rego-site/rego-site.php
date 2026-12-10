@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rego Technology Site
  * Description: Rego Technology web sitesinin Elementor sayfalarını, header/footer şablonlarını, blog yazılarını ve görsellerini kurar. Sitenin tasarım dosyalarını (CSS/JS), iletişim formunu ve SEO etiketlerini sağlar.
- * Version: 1.9.13
+ * Version: 1.9.14
  * Author: Rego Technology
  * Text Domain: rego-site
  * Requires at least: 6.3
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'REGO_SITE_VER', '1.9.13' );
+define( 'REGO_SITE_VER', '1.9.14' );
 define( 'REGO_SITE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REGO_SITE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -24,6 +24,7 @@ require_once REGO_SITE_DIR . 'inc/blog.php';
 require_once REGO_SITE_DIR . 'inc/form.php';
 require_once REGO_SITE_DIR . 'inc/seo.php';
 require_once REGO_SITE_DIR . 'inc/advisor.php';
+require_once REGO_SITE_DIR . 'inc/refs.php';
 require_once REGO_SITE_DIR . 'inc/kvkk.php';
 require_once REGO_SITE_DIR . 'inc/sunum.php';
 require_once REGO_SITE_DIR . 'inc/vprobe.php';

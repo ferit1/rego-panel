@@ -58,6 +58,9 @@ function rego_apply_patches( $key, $data ) {
 	if ( ! is_array( $data ) ) {
 		return $data;
 	}
+	if ( 'home' === $key && function_exists( 'rego_swap_ref_logo' ) ) {
+		$data = rego_swap_ref_logo( $data );
+	}
 	$data = rego_strip_elements( $data, function ( $el ) use ( $key ) {
 		$c = ' ' . ( $el['settings']['css_classes'] ?? '' ) . ' ';
 		$t = (string) ( $el['settings']['editor'] ?? '' );

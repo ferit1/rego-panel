@@ -123,6 +123,9 @@ function rego_install_media( $offset ) {
 			continue;
 		}
 		$src = REGO_SITE_DIR . 'media/' . $m['file'];
+		if ( ! file_exists( $src ) && file_exists( REGO_SITE_DIR . 'assets/refs/' . $m['file'] ) ) {
+			$src = REGO_SITE_DIR . 'assets/refs/' . $m['file']; // reference logos added after the first release ship with the plugin
+		}
 		if ( ! file_exists( $src ) ) {
 			// files uploaded by hand through Medya → Yeni Ekle
 			$aid = rego_find_uploaded( $m['file'] );
