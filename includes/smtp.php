@@ -65,3 +65,32 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+/* Bilgileri hazır doldur (hosting'in "Posta istemcisi ayarları" sayfasındaki değerler); şifreyi kullanıcı girer. */
+add_action( 'init', function () {
+	if ( get_option( 'rego_smtp_varsayilan' ) ) {
+		return;
+	}
+	$s = get_option( 'rego_panel_settings', array() );
+	if ( ! is_array( $s ) ) {
+		return;
+	}
+	$s += array( 'smtp_host' => '', 'smtp_port' => 0, 'smtp_guvenlik' => '', 'smtp_kullanici' => '' );
+	if ( '' === $s['smtp_host'] ) {
+		$s['smtp_host'] = 'mail.regotechnology.com';
+	}
+	if ( ! $s['smtp_port'] ) {
+		$s['smtp_port'] = 465;
+	}
+	if ( '' === $s['smtp_guvenlik'] ) {
+		$s['smtp_guvenlik'] = 'ssl';
+	}
+	if ( '' === $s['smtp_kullanici'] ) {
+		$s['smtp_kullanici'] = 'info@regotechnology.com';
+	}
+	if ( ! isset( $s['smtp_aktif'] ) ) {
+		$s['smtp_aktif'] = 1; // takes effect only once the password is entered
+	}
+	update_option( 'rego_panel_settings', $s, false );
+	update_option( 'rego_smtp_varsayilan', 1, false );
+} );
