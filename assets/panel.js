@@ -65,7 +65,7 @@
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   /* "Unsaved changes" = the form differs from how it was loaded or last saved (not merely touched). */
-  function formJson(o) { return JSON.stringify(o, function (k, v) { return k.charAt(0) === '_' || k === 'wa_token_var' || k === 'kase_url' || k === 'kase_ozel' ? undefined : v; }); }
+  function formJson(o) { return JSON.stringify(o, function (k, v) { return k.charAt(0) === '_' || k === 'wa_token_var' || k === 'smtp_sifre_var' || k === 'kase_url' || k === 'kase_ozel' ? undefined : v; }); }
   function snap(k) { st.snap = st.snap || {}; st.snap[k] = st.forms[k] ? formJson(st.forms[k]) : null; }
   function isDirty() {
     st.snap = st.snap || {};
@@ -1310,6 +1310,15 @@
       '<p class="hint full" style="margin:0">Şablon gövdesinde iki değişken olmalı, örneğin: “Rego Panel hatırlatması: {{1}} – {{2}}”. Mesajlar her kişinin Kullanıcılar ekranındaki telefon numarasına gider.</p>' +
       '<div class="full row"><button class="btn sm" type="button" data-act="wa-test">Bana test mesajı gönder</button><span class="hint" id="wa-sonuc"></span></div>' +
       '</div></section>' +
+      '<section class="panel"><div class="panel-h"><div><h2>E-posta gönderimi (SMTP)</h2><p>Sitenin form bildirimleri ve Gmail kopyası bu e-posta hesabı üzerinden gönderilir. Bilgiler hosting firmanızın e-posta ayarlarında yazar; şifre panelde gösterilmez.</p></div>' + (S.smtp_aktif && S.smtp_sifre_var ? '<span class="chip c-ok">Açık</span>' : '<span class="chip c-mute">Kapalı</span>') + '</div><div class="form c3">' +
+      fld('SMTP sunucusu', '<input id="s-smh" data-bind="smtp_host" value="' + esc(S.smtp_host || '') + '" placeholder="mail.regotechnology.com" autocomplete="off" name="rego-smtp-sunucu" data-1p-ignore data-lpignore="true">') +
+      fld('Port', '<input id="s-smp" data-bind="smtp_port" type="number" value="' + esc(S.smtp_port || 465) + '">') +
+      fld('Güvenlik', '<select id="s-smg" data-bind="smtp_guvenlik">' + [['ssl', 'SSL (genelde 465)'], ['tls', 'TLS (genelde 587)'], ['', 'Yok']].map(function (o) { return '<option value="' + o[0] + '"' + ((S.smtp_guvenlik == null ? 'ssl' : S.smtp_guvenlik) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>') +
+      fld('Kullanıcı adı (e-posta adresi)', '<input id="s-smu" data-bind="smtp_kullanici" value="' + esc(S.smtp_kullanici || '') + '" placeholder="info@regotechnology.com" autocomplete="off" name="rego-smtp-kullanici" data-1p-ignore data-lpignore="true">') +
+      fld('Şifre', '<input id="s-sms" data-bind="smtp_sifre" type="password" autocomplete="new-password" name="rego-smtp-sifre" data-1p-ignore data-lpignore="true" value="" placeholder="' + (S.smtp_sifre_var ? 'Kayıtlı – değiştirmek için yenisini yazın' : 'E-posta hesabının şifresi') + '">') +
+      '<label class="check" for="s-smon" style="align-self:end;padding-bottom:10px"><input id="s-smon" type="checkbox" data-bind="smtp_aktif"' + (S.smtp_aktif ? ' checked' : '') + '> Mailleri bu hesaptan gönder</label>' +
+      '<div class="full row"><button class="btn sm" type="button" data-act="mail-test">Test maili gönder</button><span class="hint" id="mail-sonuc">Test maili technologyrego@gmail.com ve sizin adresinize gider.</span></div>' +
+      '</div></section>' +
       '<section class="panel"><h2 style="margin-bottom:14px">Fatura bilgileri (PDF alt kısmı)</h2><div class="form c3">' +
       fld('Firma unvanı', '<input id="s-unvan" data-bind="firma_unvan" value="' + esc(S.firma_unvan) + '">') +
       fld('Vergi no', '<input id="s-vn" data-bind="vergi_no" value="' + esc(S.vergi_no) + '">') +
@@ -2075,6 +2084,11 @@
           $('#upd-msg').textContent = r.message; toast(r.message);
           if (r.updated) { st.reloading = true; setTimeout(function () { location.reload(); }, 1500); }
         }).catch(function (er) { a.disabled = false; $('#upd-msg').textContent = er.message; fail(er); });
+        break;
+      case 'mail-test':
+        a.disabled = true; $('#mail-sonuc').textContent = 'Kaydediliyor ve gönderiliyor…';
+        saveSettings().then(function () { return api('mail-test', 'POST', {}); }).then(function (r) { toast(r.ok ? 'Test maili gönderildi' : 'Test maili gönderilemedi'); var w = $('#mail-sonuc'); if (w) w.textContent = r.sonuc; })
+          .catch(function (er) { fail(er); var w = $('#mail-sonuc'); if (w) w.textContent = er.message; }).then(function () { a.disabled = false; });
         break;
       case 'wa-test':
         a.disabled = true; $('#wa-sonuc').textContent = 'Kaydediliyor ve gönderiliyor…';

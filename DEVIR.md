@@ -28,6 +28,7 @@ Bu dosya, Rego Panel üzerinde başka bir Claude hesabında ya da yeni bir sohbe
 - **Kargo:** Gelen ve giden kargolar; kimden, nerede ve ne zaman teslim alındı.
 - **Ana panel takvimi:** Bir günün üzerine gelince kısa önizleme çıkar, tıklayınca ilgili kayda gider.
 - **Form kopyası:** Siteden gelen her form mesajının bir kopyası technologyrego@gmail.com adresine "Site formu: …" konusuyla gider (`includes/form-bildirim.php`).
+- **E-posta gönderimi (SMTP):** Ayarlar → E-posta gönderimi. Sitenin tüm mailleri girilen hesabın SMTP sunucusundan gider (`includes/smtp.php`); şifre tarayıcıya gönderilmez. "Test maili gönder" hatayı ekrana yazar.
 - **Hatırlatmalar:** Panel içi bildirim zili var. Resmi WhatsApp altyapısı (Meta Cloud API, 0850 hattı) hazır ama henüz kurulmadı; kullanıcı “sonra yaparız” dedi.
 - **/sunum sayfası koruması:** Sayfa şifreyle açılıyor. 30 dakika geçince ya da sekme kapanınca şifre yeniden sorulur. Tarayıcı şifreyi kaydetmeyi önermez.
 - **Tek tık güncelleme:** Panelde Ayarlar → Güncellemeleri denetle → Şimdi güncelle.
@@ -76,4 +77,4 @@ Not: Önceki oturumdan tag gönderilemiyordu. Bu yüzden paket bağlantısı tag
 - Resmi WhatsApp bildirimi (Meta Cloud API, 0850 hattı) kurulacak. Panel tarafı hazır.
 - /sunum: Panel → Ayarlar → Sunum bölümünden .html yüklenir (1.10.6). Slaytlar `rego_sunum_slides` seçeneğinde saklanır, Rego Site (1.9.6) önce ona bakar; eklentideki `sunum/slides.html` yalnızca yedektir. “Önceki sürüme dön” bir önceki yüklemeyi geri getirir.
 
-Son yayınlanan sürüm: **1.10.17** (2026-12-11), Rego Site **1.9.15**
+Son yayınlanan sürüm: **1.10.18** (2026-12-11), Rego Site **1.9.15**

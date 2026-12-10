@@ -387,6 +387,8 @@ function rego_panel_register_routes() {
 function rego_settings_public( $s ) {
 	$s['wa_token_var'] = ! empty( $s['wa_token'] );
 	$s['wa_token']     = '';
+	$s['smtp_sifre_var'] = ! empty( $s['smtp_sifre'] );
+	$s['smtp_sifre']     = '';
 	$s['kase_url']     = rego_kase_url( $s );
 	$s['kase_ozel']    = '' !== rego_kase_ozel( $s );
 	return $s;
@@ -720,6 +722,23 @@ function rego_api_ayarlar( WP_REST_Request $req ) {
 	}
 	if ( isset( $s['wa_phone_id'] ) && '' !== $s['wa_phone_id'] && ! ctype_digit( (string) $s['wa_phone_id'] ) ) {
 		$s['wa_phone_id'] = '';
+	}
+	foreach ( array( 'smtp_host', 'smtp_kullanici', 'smtp_guvenlik' ) as $k ) {
+		if ( isset( $p[ $k ] ) ) {
+			$s[ $k ] = trim( rego_text( $p[ $k ] ) );
+		}
+	}
+	if ( isset( $p['smtp_port'] ) ) {
+		$s['smtp_port'] = (int) $p['smtp_port'];
+	}
+	if ( isset( $p['smtp_aktif'] ) ) {
+		$s['smtp_aktif'] = empty( $p['smtp_aktif'] ) ? 0 : 1;
+	}
+	if ( isset( $p['smtp_sifre'] ) && '' !== (string) $p['smtp_sifre'] ) {
+		$s['smtp_sifre'] = (string) $p['smtp_sifre']; // kept as typed: passwords may contain any character
+	}
+	if ( ! empty( $p['smtp_sifre_sil'] ) ) {
+		$s['smtp_sifre'] = '';
 	}
 	if ( ! empty( $p['wa_token_sil'] ) ) {
 		$s['wa_token'] = '';
