@@ -1,6 +1,6 @@
 {
-  "version": "1.10.22",
-  "package": "https://github.com/ferit1/rego-panel/archive/cbed54be231cf5dbfb098dd1aecf1406a73b110a.zip",
-  "notes": "Sunum: Özel projelere 'Jet Uçağı Gövde Ölçümü' (RVSM) slaytı eklendi; panelden yüklenmiş sunuma da işlenir (Rego Site 1.9.18).",
+  "version": "1.10.23",
+  "package": "https://github.com/ferit1/rego-panel/archive/d5226dfb02b59b2ec17f847e35151ef65b0c5f4f.zip",
+  "notes": "Sunum: Jet uçağı slaytında '1 mm altı doğrulama' kutusu kaldırıldı, yerine sağ/sol ölçüm noktaları haritası kondu (Rego Site 1.9.19).",
   "date": "2026-12-11"
 }
