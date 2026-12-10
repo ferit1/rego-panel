@@ -352,6 +352,7 @@ function rego_panel_activate() {
 	rego_panel_migrate_v12();
 	rego_panel_migrate_v18();
 	rego_panel_migrate_v21();
+	rego_panel_migrate_v22();
 	if ( function_exists( 'rego_blog_cta_duzelt' ) ) {
 		did_action( 'init' ) ? rego_blog_cta_duzelt() : add_action( 'init', 'rego_blog_cta_duzelt', 20 );
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
@@ -539,5 +540,27 @@ function rego_panel_migrate_v21() {
 		$j   += strlen( '</div>' );
 		$gazi = "\n    <div style=\"width:398px; height:140px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:18px 32px; background:#ffffff; border-radius:16px\">\n      <img data-src=\"{{SM}}/3b98e7fd8cb0cb38e82f714340db079e.png\" alt=\"Gazi Metal\" style=\"width:330px; height:100px; object-fit:contain\" decoding=\"async\">\n    </div>";
 		update_option( $opt, substr( $html, 0, $j ) . $gazi . substr( $html, $j ), false );
+	}
+}
+
+/** Özel projelere "Jet Uçağı Gövde Ölçümü" (RVSM) slaytı eklenir (panelden yüklenmiş sunumda da). */
+function rego_panel_migrate_v22() {
+	if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '22', '>=' ) ) {
+		return;
+	}
+	$f = __DIR__ . '/sunum-jet.html';
+	if ( ! file_exists( $f ) ) {
+		return;
+	}
+	$jet = file_get_contents( $f );
+	foreach ( array( 'rego_sunum_slides', 'rego_sunum_slides_onceki' ) as $opt ) {
+		$html = (string) get_option( $opt, '' );
+		if ( '' === $html || false !== strpos( $html, '<section id="jet"' ) || false === strpos( $html, '<section id="ref1"' ) ) {
+			continue;
+		}
+		$html = str_replace( '<section id="ref1"', $jet . '<section id="ref1"', $html );
+		$html = preg_replace( '#Özel (\d\d) / 12<#u', 'Özel $1 / 13<', $html );
+		$html = str_replace( '· Boğum Makinesi</p>', '· Boğum Makinesi · Jet Uçağı</p>', $html );
+		update_option( $opt, $html, false );
 	}
 }
