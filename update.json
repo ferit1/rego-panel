@@ -1,6 +1,6 @@
 {
-  "version": "1.10.13",
-  "package": "https://github.com/ferit1/rego-panel/archive/f4a1fa186a63cc969861d4bbfb4cd17f9a7eb9f9.zip",
-  "notes": "Blog yazıları, blog sayfası ve kategoriler İngilizce sitede de İngilizce (Rego Site 1.9.12).",
-  "date": "2026-12-09"
+  "version": "1.10.14",
+  "package": "https://github.com/ferit1/rego-panel/archive/7fe4310617f50629d2f11bff6f15157ec03d933b.zip",
+  "notes": "İngilizce iletişim sayfasındaki kayma düzeltildi; sayfa düzenini bozacak çeviriler artık uygulanmıyor (Rego Site 1.9.13).",
+  "date": "2026-12-10"
 }
