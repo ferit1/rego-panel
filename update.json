@@ -1,6 +1,6 @@
 {
-  "version": "1.10.19",
-  "package": "https://github.com/ferit1/rego-panel/archive/58bd06948a71dc840d2499df691ce36ed75d313b.zip",
-  "notes": "E-posta gönderimi ayarları hazır dolduruldu (mail.regotechnology.com, 465, SSL, info@regotechnology.com); yalnızca şifre girilecek.",
+  "version": "1.10.20",
+  "package": "https://github.com/ferit1/rego-panel/archive/9e979e7885a64fb15e3e7de0063f67eec4aca1f4.zip",
+  "notes": "Form mailindeki uzun g-recaptcha-response satırı kaldırıldı (Rego Site 1.9.16).",
   "date": "2026-12-11"
 }
