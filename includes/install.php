@@ -353,6 +353,7 @@ function rego_panel_activate() {
 	rego_panel_migrate_v18();
 	rego_panel_migrate_v21();
 	rego_panel_migrate_v22();
+	rego_panel_migrate_v23();
 	if ( function_exists( 'rego_blog_cta_duzelt' ) ) {
 		did_action( 'init' ) ? rego_blog_cta_duzelt() : add_action( 'init', 'rego_blog_cta_duzelt', 20 );
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
@@ -562,5 +563,27 @@ function rego_panel_migrate_v22() {
 		$html = preg_replace( '#Özel (\d\d) / 12<#u', 'Özel $1 / 13<', $html );
 		$html = str_replace( '· Boğum Makinesi</p>', '· Boğum Makinesi · Jet Uçağı</p>', $html );
 		update_option( $opt, $html, false );
+	}
+}
+
+/** Jet slaytının yeni hali (doğrulama kutusu yerine ölçüm noktaları haritası) panelden yüklenmiş sunuma da işlenir. */
+function rego_panel_migrate_v23() {
+	if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '23', '>=' ) ) {
+		return;
+	}
+	$f = __DIR__ . '/sunum-jet.html';
+	if ( ! file_exists( $f ) ) {
+		return;
+	}
+	$jet = file_get_contents( $f );
+	foreach ( array( 'rego_sunum_slides', 'rego_sunum_slides_onceki' ) as $opt ) {
+		$html = (string) get_option( $opt, '' );
+		if ( '' === $html || false === strpos( $html, '<section id="jet"' ) || false !== strpos( $html, 'jet-veri-kapsami' ) ) {
+			continue;
+		}
+		$yeni = preg_replace_callback( '#<section id="jet".*?</section>\n?#s', function () use ( $jet ) { return $jet; }, $html, 1 );
+		if ( is_string( $yeni ) && '' !== $yeni ) {
+			update_option( $opt, $yeni, false );
+		}
 	}
 }
