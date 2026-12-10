@@ -1,6 +1,6 @@
 {
-  "version": "1.10.21",
-  "package": "https://github.com/ferit1/rego-panel/archive/597ccb7e8d2ed071bb4c5e5affcfa8d5c199dd0d.zip",
-  "notes": "Sunum: Gazi Metal logosu referanslara geri eklendi; panelden yüklenmiş sunuma da işlenir (Rego Site 1.9.17).",
+  "version": "1.10.22",
+  "package": "https://github.com/ferit1/rego-panel/archive/cbed54be231cf5dbfb098dd1aecf1406a73b110a.zip",
+  "notes": "Sunum: Özel projelere 'Jet Uçağı Gövde Ölçümü' (RVSM) slaytı eklendi; panelden yüklenmiş sunuma da işlenir (Rego Site 1.9.18).",
   "date": "2026-12-11"
 }
