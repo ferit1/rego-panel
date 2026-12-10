@@ -351,6 +351,7 @@ function rego_panel_activate() {
 	rego_panel_migrate_v11();
 	rego_panel_migrate_v12();
 	rego_panel_migrate_v18();
+	rego_panel_migrate_v21();
 	if ( function_exists( 'rego_blog_cta_duzelt' ) ) {
 		did_action( 'init' ) ? rego_blog_cta_duzelt() : add_action( 'init', 'rego_blog_cta_duzelt', 20 );
 		if ( function_exists( 'rego_form_eski_temizle' ) && version_compare( (string) get_option( 'rego_panel_db_version' ), '17', '<' ) ) {
@@ -514,4 +515,29 @@ function rego_panel_migrate_v18() {
 	}
 	array_splice( $s['gorevler'], $i + 1, 0, array( 'Bakım' ) );
 	update_option( 'rego_panel_settings', $s );
+}
+
+/** Gazi Metal logosu sunumun referans slaytına geri eklenir (panelden yüklenmiş sunumda da). */
+function rego_panel_migrate_v21() {
+	if ( version_compare( (string) get_option( 'rego_panel_db_version' ), '21', '>=' ) ) {
+		return;
+	}
+	foreach ( array( 'rego_sunum_slides', 'rego_sunum_slides_onceki' ) as $opt ) {
+		$html = (string) get_option( $opt, '' );
+		if ( '' === $html || false !== strpos( $html, 'alt="Gazi Metal"' ) ) {
+			continue;
+		}
+		$ged = '<img data-src="{{SM}}/03b7c94e4cdac146d80dc913bef6ca22.png" alt="Gedik Döküm ve Vana" style="width:330px; height:100px; object-fit:contain" decoding="async">';
+		$i   = strpos( $html, $ged );
+		if ( false === $i ) {
+			continue;
+		}
+		$j = strpos( $html, '</div>', $i );
+		if ( false === $j ) {
+			continue;
+		}
+		$j   += strlen( '</div>' );
+		$gazi = "\n    <div style=\"width:398px; height:140px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:18px 32px; background:#ffffff; border-radius:16px\">\n      <img data-src=\"{{SM}}/3b98e7fd8cb0cb38e82f714340db079e.png\" alt=\"Gazi Metal\" style=\"width:330px; height:100px; object-fit:contain\" decoding=\"async\">\n    </div>";
+		update_option( $opt, substr( $html, 0, $j ) . $gazi . substr( $html, $j ), false );
+	}
 }
