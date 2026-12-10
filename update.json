@@ -1,6 +1,6 @@
 {
-  "version": "1.10.14",
-  "package": "https://github.com/ferit1/rego-panel/archive/7fe4310617f50629d2f11bff6f15157ec03d933b.zip",
-  "notes": "İngilizce iletişim sayfasındaki kayma düzeltildi; sayfa düzenini bozacak çeviriler artık uygulanmıyor (Rego Site 1.9.13).",
+  "version": "1.10.15",
+  "package": "https://github.com/ferit1/rego-panel/archive/4b22796cf362bbe63f877cb0ea7b3df44ca75a81.zip",
+  "notes": "Referans logolarında Onar-San Makina yerine Redstar Aviation (Rego Site 1.9.14).",
   "date": "2026-12-10"
 }
