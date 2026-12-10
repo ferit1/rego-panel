@@ -1,6 +1,6 @@
 {
-  "version": "1.10.20",
-  "package": "https://github.com/ferit1/rego-panel/archive/9e979e7885a64fb15e3e7de0063f67eec4aca1f4.zip",
-  "notes": "Form mailindeki uzun g-recaptcha-response satırı kaldırıldı (Rego Site 1.9.16).",
+  "version": "1.10.21",
+  "package": "https://github.com/ferit1/rego-panel/archive/597ccb7e8d2ed071bb4c5e5affcfa8d5c199dd0d.zip",
+  "notes": "Sunum: Gazi Metal logosu referanslara geri eklendi; panelden yüklenmiş sunuma da işlenir (Rego Site 1.9.17).",
   "date": "2026-12-11"
 }
