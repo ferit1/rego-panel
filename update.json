@@ -1,6 +1,6 @@
 {
-  "version": "1.10.25",
-  "package": "https://github.com/ferit1/rego-panel/archive/4baa16d6f2ad58605a7cd3fc900f1b2954a5ff02.zip",
-  "notes": "Sunum: hızlı slayt geçişi (sağ alttaki ızgara düğmesi ya da G tuşu ile tüm slaytlar; numara yazıp Enter). Redstar Aviation logosu üst referanslara eklendi, Can Makina ikinci sayfaya taşındı, New Holland özel projesi kaldırıldı (12 özel proje) (Rego Site 1.9.21).",
+  "version": "1.10.26",
+  "package": "https://github.com/ferit1/rego-panel/archive/e6ec042e9175b57a983532763e056a60a000bb83.zip",
+  "notes": "Rego Panel telefona ve bilgisayara uygulama olarak yüklenebilir (Rego ikonu, tam ekran).",
   "date": "2026-12-11"
 }
