@@ -28,6 +28,7 @@ $msg    = array(
 <meta name="robots" content="noindex, nofollow">
 <title>Rego Panel</title>
 <link rel="icon" href="<?php echo esc_url( REGO_PANEL_URL . 'assets/icon.png' ); ?>">
+<?php rego_pwa_head(); ?>
 <link rel="stylesheet" href="<?php echo esc_url( REGO_PANEL_URL . 'assets/panel.css?v=' . $ver ); ?>">
 </head>
 <body>
@@ -70,5 +71,6 @@ $msg    = array(
 	</script>
 	<script src="<?php echo esc_url( REGO_PANEL_URL . 'assets/panel.js?v=' . $ver ); ?>"></script>
 <?php endif; ?>
+<?php rego_pwa_footer(); ?>
 </body>
 </html>
