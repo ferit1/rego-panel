@@ -1,6 +1,6 @@
 {
-  "version": "1.10.27",
-  "package": "https://github.com/ferit1/rego-panel/archive/d73f2ffaf01492426915b95740f67373bf979ab5.zip",
-  "notes": "Off-Road Satış'ta \"Kayıt eklenemedi\" hatası giderildi: talep tablosu artık kuruluyor.",
+  "version": "1.10.28",
+  "package": "https://github.com/ferit1/rego-panel/archive/b5e19e2956b76c8cdc37e42068d50358749f0abd.zip",
+  "notes": "Panel geniş ekranda ve masaüstü uygulamasında pencerenin tamamını kullanır; sol menüdeki yatay kaydırma çubuğu kalktı.",
   "date": "2026-12-12"
 }
