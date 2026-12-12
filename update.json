@@ -1,6 +1,6 @@
 {
-  "version": "1.10.26",
-  "package": "https://github.com/ferit1/rego-panel/archive/e6ec042e9175b57a983532763e056a60a000bb83.zip",
-  "notes": "Rego Panel telefona ve bilgisayara uygulama olarak yüklenebilir (Rego ikonu, tam ekran).",
-  "date": "2026-12-11"
+  "version": "1.10.27",
+  "package": "https://github.com/ferit1/rego-panel/archive/d73f2ffaf01492426915b95740f67373bf979ab5.zip",
+  "notes": "Off-Road Satış'ta \"Kayıt eklenemedi\" hatası giderildi: talep tablosu artık kuruluyor.",
+  "date": "2026-12-12"
 }
